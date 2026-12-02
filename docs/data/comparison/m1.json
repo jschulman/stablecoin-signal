@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-11-01",
+    "last_updated": "2026-12-02",
     "source": "FRED M1SL series (Federal Reserve Economic Data)",
     "series_id": "M1SL",
     "unit": "USD trillions",
@@ -8,10 +8,6 @@
     "note": "M1 includes currency in circulation, demand deposits, and other liquid deposits."
   },
   "observations": [
-    {
-      "date": "2024-10",
-      "value_trillion": 18.21
-    },
     {
       "date": "2024-11",
       "value_trillion": 18.34
@@ -103,6 +99,10 @@
     {
       "date": "2026-09",
       "value_trillion": 20.06
+    },
+    {
+      "date": "2026-10",
+      "value_trillion": 20.17
     }
   ]
 }
