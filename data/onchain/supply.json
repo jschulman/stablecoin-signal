@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-12-15",
+    "last_updated": "2026-12-16",
     "source": "DefiLlama Stablecoins API, FRED M1SL series",
     "note": "Supply in USD billions. M1 in USD trillions. Edit to add manual corrections. Push to trigger rebuild."
   },
@@ -214,10 +214,10 @@
     },
     {
       "date": "2026-12",
-      "usdc": 69.6,
-      "usdt": 172.3,
-      "others": 40.5,
-      "total": 282.4,
+      "usdc": 69.1,
+      "usdt": 172.2,
+      "others": 40.8,
+      "total": 282.1,
       "m1_trillion": 20.17,
       "pct_of_m1": 1.4
     }
