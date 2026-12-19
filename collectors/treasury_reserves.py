@@ -72,6 +72,18 @@ def _parse_latest_tbill_mspd(payload):
     raise FetchError("Treasury FiscalData MSPD returned no positive Bills row")
 
 
+def _ym_index(ym):
+    if not isinstance(ym, str) or len(ym) != 7 or ym[4] != "-":
+        return None
+    try:
+        y, m = int(ym[:4]), int(ym[5:7])
+        if not (1 <= m <= 12):
+            return None
+        return y * 12 + m
+    except ValueError:
+        return None
+
+
 def collect(base_dir=None, as_of=None):
     root = Path(base_dir) if base_dir else PROJECT_ROOT
     now = as_of or datetime.now(timezone.utc)
@@ -86,15 +98,26 @@ def collect(base_dir=None, as_of=None):
     payload = fetch_json(FISCALDATA_TBILLS_URL)
     record_date, tbill_market_tn = _parse_latest_tbill_mspd(payload)
     ym = record_date[:7]
+    target_idx = _ym_index(ym)
 
-    # Match supply row for the MSPD month, falling back to latest supply row
-    supply_rows = supply.get("monthly") or []
-    supply_match = next((r for r in supply_rows if r.get("date") == ym), None) or (
-        supply_rows[-1] if supply_rows else None
-    )
+    # Match supply row for the MSPD month, allowing at most 1-month lag (never stale supply)
+    supply_rows = [r for r in (supply.get("monthly") or []) if isinstance(r, dict)]
+    supply_match = next((r for r in supply_rows if r.get("date") == ym), None)
+    if supply_match is None and target_idx is not None:
+        near = [
+            (abs(_ym_index(r.get("date")) - target_idx), r)
+            for r in supply_rows
+            if _ym_index(r.get("date")) is not None and abs(_ym_index(r.get("date")) - target_idx) <= 1
+        ]
+        if near:
+            near.sort(key=lambda t: t[0])
+            supply_match = near[0][1]
     if not supply_match or not (supply_match.get("total") or 0) > 0:
-        raise FetchError("Cannot compute Treasury reserve share without positive supply data")
+        raise FetchError(
+            f"No positive supply observation within 1 month of Treasury MSPD month {ym}"
+        )
 
+    supply_date = supply_match.get("date")
     usdc = float(supply_match.get("usdc") or 0.0)
     usdt = float(supply_match.get("usdt") or 0.0)
     others = float(supply_match.get("others") or 0.0)
@@ -108,6 +131,7 @@ def collect(base_dir=None, as_of=None):
     pct_of_market = round((total_stable_tbill / (tbill_market_tn * 1000.0)) * 100.0, 2)
     new_row = {
         "date": ym,
+        "supply_date": supply_date,
         "circle_tbill_bn": circle_tbill,
         "tether_tbill_bn": tether_tbill,
         "other_bn": other_tbill,
@@ -132,6 +156,7 @@ def collect(base_dir=None, as_of=None):
     meta["last_updated"] = record_date
     meta["last_checked"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     meta["tbill_mspd_record_date"] = record_date
+    meta["supply_observation_date"] = supply_date
     meta["source"] = (
         "US Treasury FiscalData MSPD Table 1 (Bills), DefiLlama supply, "
         "and historical Circle/Tether reserve attestations"

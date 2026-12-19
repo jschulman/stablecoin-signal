@@ -25,12 +25,17 @@ SOURCE_REPO = "https://github.com/jschulman/stablecoin-signal"
 METHODOLOGY_URL = "https://github.com/jschulman/stablecoin-signal/blob/main/METHODOLOGY.md"
 
 
-def _load(root, rel_path):
+def _load(root, rel_path, required=False):
     p = Path(root) / rel_path
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError(f"Expected JSON object in {rel_path}")
+        return data
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        if required:
+            raise ValueError(f"Required input missing or invalid ({rel_path}): {exc}") from exc
+        return None
 
 
 def _git_sha(root):
@@ -52,13 +57,15 @@ def build(base_dir=None, as_of=None):
         now = now.replace(tzinfo=timezone.utc)
     now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    sig = _load(root, "data/composite/signal.json")
+    sig = _load(root, "data/composite/signal.json", required=True)
     health = _load(root, "data/composite/signal_health.json")
-    rails = _load(root, "data/rails/summary.json")
-    reg = _load(root, "data/regulatory/genius_act.json")
+    rails = _load(root, "data/rails/summary.json") or {}
+    reg = _load(root, "data/regulatory/genius_act.json") or {}
 
-    layers = sig.get("layers_summary") or {}
-    km = sig.get("key_metrics") or {}
+    layers = sig.get("layers_summary")
+    km = sig.get("key_metrics")
+    if not isinstance(layers, dict) or not isinstance(km, dict):
+        raise ValueError("data/composite/signal.json is missing required layers_summary or key_metrics")
     canaries = sig.get("canary_status") or {}
     source_dates = (sig.get("metadata") or {}).get("source_dates") or {}
 
@@ -67,16 +74,19 @@ def build(base_dir=None, as_of=None):
     eff_days = km.get("genius_act_days_until_effective", reg.get("days_until_effective"))
     eff_status = km.get("genius_act_effective_status", reg.get("effective_status", "pre_effective"))
 
+    health_dict = health if isinstance(health, dict) else {}
     last_observed = (
         (sig.get("metadata") or {}).get("last_updated")
-        or health.get("last_observed")
-        or now.strftime("%Y-%m-%d")
+        or health_dict.get("last_observed")
+        or "unknown"
     )
-    last_checked = health.get("last_checked") or now_iso
-    failing_signals = health.get("scored_failures") or []
-    curated_overdue = health.get("curated_overdue") or []
+    last_checked = health_dict.get("last_checked") or now_iso
+    failing_signals = health_dict.get("scored_failures") if isinstance(health_dict.get("scored_failures"), list) else []
+    curated_overdue = health_dict.get("curated_overdue") if isinstance(health_dict.get("curated_overdue"), list) else []
 
-    if failing_signals:
+    if not isinstance(health_dict.get("ok"), bool):
+        health_status = "unknown"
+    elif failing_signals or not health_dict["ok"]:
         health_status = "degraded"
     elif curated_overdue:
         health_status = "partial"

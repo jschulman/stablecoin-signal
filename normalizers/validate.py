@@ -85,7 +85,10 @@ def _check_automated_series(name, data, rows_key, value_field, min_records, max_
     n_records = len(rows) if isinstance(rows, list) else 0
     n_nonzero = sum(
         1 for r in rows
-        if isinstance(r, dict) and isinstance(r.get(value_field), (int, float)) and r.get(value_field) > 0
+        if isinstance(r, dict)
+        and not isinstance(r.get(value_field), bool)
+        and isinstance(r.get(value_field), (int, float))
+        and r.get(value_field) > 0
     )
     last_observed = meta.get("last_updated")
     age_days = _days_old(last_observed, ref_date)
@@ -198,15 +201,22 @@ def _check_curated(name, data, rows_key, ref_date, now_iso, failed, cadence_days
             "reason": f"{name} file missing or unreadable",
         }
 
-    meta = data.get("metadata") or {}
+    meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
     if name == "rails":
         last_observed = meta.get("oldest_review_date") or meta.get("latest_source_date")
-        n_records = int((data.get("summary") or {}).get("record_count") or 0)
-        cadence_days = int(meta.get("review_cadence_days") or cadence_days)
-    else:
+        summary = data.get("summary") if isinstance(data.get("summary"), dict) else {}
+        rc = summary.get("record_count")
+        n_records = int(rc) if (not isinstance(rc, bool) and isinstance(rc, (int, float)) and rc >= 0) else 0
+        cad = meta.get("review_cadence_days")
+        cadence_days = int(cad) if (not isinstance(cad, bool) and isinstance(cad, (int, float)) and cad > 0) else cadence_days
+    elif rows_key is not None:
         last_observed = meta.get("last_updated")
-        rows = data.get(rows_key) if rows_key else None
-        n_records = len(rows) if isinstance(rows, list) else (1 if data else 0)
+        rows = data.get(rows_key)
+        n_records = len(rows) if isinstance(rows, list) else 0
+    else:
+        # Singleton curated document (e.g., tax/status.json) requires non-empty domain payload
+        last_observed = meta.get("last_updated")
+        n_records = 1 if bool(data.get("current_friction")) else 0
 
     age_days = _days_old(last_observed, ref_date)
     overdue = age_days is None or age_days > cadence_days
