@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "id": "stablecoin",
+  "name": "The Stablecoin Signal",
+  "question": "How close are stablecoins to replacing the USD off-ramp across hold, earn, spend, borrow, and invisible rails?",
+  "canonical_url": "https://jayschulman.com/canaries/stablecoin",
+  "data_url": "https://jayschulman.com/canaries/v1/stablecoin.json",
+  "markdown_url": "https://jayschulman.com/canaries/v1/stablecoin.md",
+  "dashboard_url": "https://jschulman.github.io/stablecoin-signal/",
+  "methodology_url": "https://github.com/jschulman/stablecoin-signal/blob/main/METHODOLOGY.md",
+  "source_repo": "https://github.com/jschulman/stablecoin-signal",
+  "license": "MIT",
+  "author": {
+    "name": "Jay Schulman",
+    "url": "https://jayschulman.com/proof",
+    "affiliation": "Principal & National Leader of Blockchain and Digital Assets, RSM US LLP"
+  },
+  "citation": "Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-19, https://jayschulman.com/canaries/stablecoin.",
+  "provenance": {
+    "source_commit": "f4efe9a",
+    "last_checked": "2026-12-19T15:28:15Z",
+    "last_observed": "2026-12-19",
+    "source_dates": {
+      "supply": "2026-12-19",
+      "volume": "2026-02-26",
+      "wallets": "2026-02-26",
+      "remittance": "2026-02-26",
+      "adoption": "2026-05-29",
+      "regulatory": "2026-12-19",
+      "treasury": "2026-11-30",
+      "tax": "2026-02-26"
+    },
+    "health": {
+      "status": "partial",
+      "failing_signals": [],
+      "curated_overdue": [
+        "volume",
+        "wallets",
+        "remittance",
+        "tax",
+        "adoption",
+        "rails"
+      ]
+    }
+  },
+  "headline": {
+    "stage": 3,
+    "value": "1.39% of M1",
+    "unit": "share of US M1",
+    "phase": "3/5 layers active",
+    "read": "3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: not_started, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (30d until effective).",
+    "caveats": [
+      "Curated domains overdue for 90-day review: volume, wallets, remittance, tax, adoption, rails. Refer to provenance.source_dates for exact observation dates."
+    ]
+  },
+  "data": {
+    "layers_summary": {
+      "hold": "emerging",
+      "earn": "emerging",
+      "spend": "emerging",
+      "borrow": "not_started",
+      "invisible": "unknown"
+    },
+    "key_metrics": {
+      "supply_pct_of_m1": 1.39,
+      "commercial_pct_of_ach": 1.83,
+      "remittance_pct_of_outbound": 14.4,
+      "treasury_pct_of_tbills": 2.47,
+      "tax_friction": "high",
+      "active_wallets_m": 72.0,
+      "genius_act_days_until_effective": 30,
+      "genius_act_effective_status": "pre_effective"
+    },
+    "canary_status": {
+      "payroll": "not_triggered",
+      "tax_equivalence": "not_triggered",
+      "western_union_surpassed": "triggered",
+      "one_pct_ach": "watching",
+      "top25_bank_custody": "not_triggered"
+    },
+    "genius_act": {
+      "effective_date_estimate": "2027-01-18",
+      "days_until_effective": 30,
+      "effective_status": "pre_effective"
+    },
+    "financial_rails": {
+      "record_count": 3,
+      "stage_counts": {
+        "announced": 0,
+        "pilot": 0,
+        "limited-production": 3,
+        "recurring-production": 0,
+        "paused": 0,
+        "discontinued": 0
+      },
+      "category_counts": {
+        "payment-settlement": 1,
+        "institutional-treasury": 1,
+        "securities-collateral": 1,
+        "fund-operations": 0
+      },
+      "overdue_reviews": 3,
+      "recurring_records": 0,
+      "unknown_volume_records": 3
+    },
+    "signal_health": {
+      "schema_version": "1.0",
+      "canary": "stablecoin",
+      "as_of": "2026-12-19",
+      "last_checked": "2026-12-19T15:28:15Z",
+      "last_observed": "2026-12-19",
+      "ok": true,
+      "gate": "pass",
+      "collector_failures": [],
+      "scored_failures": [],
+      "curated_overdue": [
+        "volume",
+        "wallets",
+        "remittance",
+        "tax",
+        "adoption",
+        "rails"
+      ],
+      "signals": {
+        "onchain_supply": {
+          "kind": "automated",
+          "ok": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-12-19",
+          "age_days": 0,
+          "n_records": 24,
+          "n_nonzero": 24,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "has_nonzero": true,
+            "fresh": true,
+            "collector_ok": true
+          },
+          "reason": "healthy"
+        },
+        "fed_money_supply": {
+          "kind": "automated",
+          "ok": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-12-02",
+          "age_days": 17,
+          "n_records": 24,
+          "n_nonzero": 24,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "has_nonzero": true,
+            "fresh": true,
+            "collector_ok": true
+          },
+          "reason": "healthy"
+        },
+        "regulatory_milestones": {
+          "kind": "automated",
+          "ok": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-12-19",
+          "age_days": 0,
+          "n_records": 9,
+          "n_nonzero": 9,
+          "effective_status": "pre_effective",
+          "days_until_effective": 30,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "has_nonzero": true,
+            "fresh": true,
+            "collector_ok": true
+          },
+          "reason": "healthy"
+        },
+        "treasury_reserves": {
+          "kind": "automated",
+          "ok": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-11-30",
+          "age_days": 19,
+          "n_records": 10,
+          "n_nonzero": 10,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "has_nonzero": true,
+            "fresh": true,
+            "collector_ok": true
+          },
+          "reason": "healthy"
+        },
+        "volume": {
+          "kind": "curated",
+          "ok": true,
+          "review_cadence_days": 90,
+          "review_overdue": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-02-26",
+          "age_days": 296,
+          "n_records": 9,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "review_current": false,
+            "collector_ok": true
+          },
+          "reason": "curated review overdue (2026-02-26, 296d > 90d cadence)"
+        },
+        "wallets": {
+          "kind": "curated",
+          "ok": true,
+          "review_cadence_days": 90,
+          "review_overdue": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-02-26",
+          "age_days": 296,
+          "n_records": 9,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "review_current": false,
+            "collector_ok": true
+          },
+          "reason": "curated review overdue (2026-02-26, 296d > 90d cadence)"
+        },
+        "remittance": {
+          "kind": "curated",
+          "ok": true,
+          "review_cadence_days": 90,
+          "review_overdue": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-02-26",
+          "age_days": 296,
+          "n_records": 8,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "review_current": false,
+            "collector_ok": true
+          },
+          "reason": "curated review overdue (2026-02-26, 296d > 90d cadence)"
+        },
+        "tax": {
+          "kind": "curated",
+          "ok": true,
+          "review_cadence_days": 90,
+          "review_overdue": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-02-26",
+          "age_days": 296,
+          "n_records": 1,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "review_current": false,
+            "collector_ok": true
+          },
+          "reason": "curated review overdue (2026-02-26, 296d > 90d cadence)"
+        },
+        "adoption": {
+          "kind": "curated",
+          "ok": true,
+          "review_cadence_days": 90,
+          "review_overdue": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-05-29",
+          "age_days": 204,
+          "n_records": 5,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "review_current": false,
+            "collector_ok": true
+          },
+          "reason": "curated review overdue (2026-05-29, 204d > 90d cadence)"
+        },
+        "rails": {
+          "kind": "curated",
+          "ok": true,
+          "review_cadence_days": 30,
+          "review_overdue": true,
+          "last_checked": "2026-12-19T15:28:15Z",
+          "last_observed": "2026-10-17",
+          "age_days": 63,
+          "n_records": 3,
+          "checks": {
+            "present": true,
+            "min_records": true,
+            "review_current": false,
+            "collector_ok": true
+          },
+          "reason": "curated review overdue (2026-10-17, 63d > 30d cadence)"
+        }
+      }
+    }
+  }
+}

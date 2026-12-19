@@ -155,6 +155,8 @@ def build_signal(as_of=None):
 
     if days_until is not None:
         key_metrics["genius_act_days_until_effective"] = days_until
+    if regulatory.get("effective_status"):
+        key_metrics["genius_act_effective_status"] = regulatory["effective_status"]
 
     print(f"  Key metrics: {key_metrics}")
 

@@ -8,8 +8,8 @@
       "wallets": "2026-02-26",
       "remittance": "2026-02-26",
       "adoption": "2026-05-29",
-      "regulatory": "2026-12-15",
-      "treasury": "2026-02-26",
+      "regulatory": "2026-12-19",
+      "treasury": "2026-11-30",
       "tax": "2026-02-26"
     },
     "freshness_note": "Build time does not refresh observations. Refer to each source date; adoption corrections carry individual review dates.",
@@ -26,10 +26,11 @@
     "supply_pct_of_m1": 1.39,
     "commercial_pct_of_ach": 1.83,
     "remittance_pct_of_outbound": 14.4,
-    "treasury_pct_of_tbills": 2.75,
+    "treasury_pct_of_tbills": 2.47,
     "tax_friction": "high",
     "active_wallets_m": 72.0,
-    "genius_act_days_until_effective": 33
+    "genius_act_days_until_effective": 30,
+    "genius_act_effective_status": "pre_effective"
   },
   "canary_status": {
     "payroll": "not_triggered",

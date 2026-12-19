@@ -17,16 +17,50 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 GENIUS_PATH = PROJECT_ROOT / "data" / "regulatory" / "genius_act.json"
 
 
-def compute_days_until(target_date_str):
-    """Compute days from today until a target date string (YYYY-MM-DD)."""
+def compute_days_until(target_date_str, as_of=None):
+    """Compute calendar days from `as_of` (UTC date) until target_date_str (YYYY-MM-DD)."""
     try:
-        target = datetime.strptime(target_date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        target = datetime.strptime(target_date_str, "%Y-%m-%d").date()
     except ValueError:
         return None
 
-    now = datetime.now(timezone.utc)
-    delta = target - now
+    now_date = (as_of or datetime.now(timezone.utc)).date()
+    delta = target - now_date
     return max(0, delta.days)
+
+
+def compute_effective_status(data, as_of=None):
+    """Determine GENIUS Act lifecycle phase: pre_effective | effective | enforced."""
+    now_date = (as_of or datetime.now(timezone.utc)).date()
+    effective_str = data.get("effective_date_estimate")
+    if not effective_str:
+        return "pre_effective"
+    try:
+        effective_date = datetime.strptime(effective_str, "%Y-%m-%d").date()
+    except ValueError:
+        return "pre_effective"
+
+    enforcement_str = data.get("enforcement_date_estimate")
+    if not enforcement_str:
+        for ms in data.get("milestones", []):
+            title = (ms.get("milestone") or "").lower()
+            if "prohibition" in title or "enforc" in title:
+                if ms.get("deadline") and len(ms["deadline"]) >= 10:
+                    enforcement_str = ms["deadline"][:10]
+                    break
+
+    enforcement_date = None
+    if enforcement_str:
+        try:
+            enforcement_date = datetime.strptime(enforcement_str, "%Y-%m-%d").date()
+        except ValueError:
+            enforcement_date = None
+
+    if now_date < effective_date:
+        return "pre_effective"
+    if enforcement_date is not None and now_date >= enforcement_date:
+        return "enforced"
+    return "effective"
 
 
 def validate_milestones(data):
@@ -50,11 +84,12 @@ def validate_milestones(data):
     return warnings
 
 
-def process(data):
-    """Process genius_act.json: compute days_until_effective and validate."""
+def process(data, as_of=None):
+    """Process genius_act.json: compute days_until_effective, effective_status, and validate."""
+    now = as_of or datetime.now(timezone.utc)
     effective_date = data.get("effective_date_estimate")
     if effective_date:
-        days = compute_days_until(effective_date)
+        days = compute_days_until(effective_date, as_of=now)
         if days is not None:
             data["days_until_effective"] = days
             print(f"  Effective date: {effective_date}")
@@ -63,6 +98,9 @@ def process(data):
             print(f"  WARNING: Could not parse effective_date_estimate: {effective_date}")
     else:
         print("  WARNING: No effective_date_estimate in data")
+
+    data["effective_status"] = compute_effective_status(data, as_of=now)
+    print(f"  Effective status: {data['effective_status']}")
 
     # Also compute days for each milestone with a deadline
     for ms in data.get("milestones", []):
@@ -73,12 +111,11 @@ def process(data):
                 deadline_full = deadline + "-01"
             else:
                 deadline_full = deadline
-            days = compute_days_until(deadline_full)
+            days = compute_days_until(deadline_full, as_of=now)
             if days is not None:
                 ms["days_remaining"] = days
 
     # Update metadata
-    now = datetime.now(timezone.utc)
     if "metadata" not in data:
         data["metadata"] = {}
     data["metadata"]["last_updated"] = now.strftime("%Y-%m-%d")

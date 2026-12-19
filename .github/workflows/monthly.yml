@@ -24,26 +24,48 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run M1 money supply collector
+      - name: Run monthly collectors (isolated per collector)
+        id: collectors
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python collectors/fed_money_supply.py
+        run: |
+          set +e
+          FAILED=()
 
-      - name: Run onchain supply collector
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python collectors/onchain_supply.py
+          run_collector() {
+            local name="$1"
+            local script="$2"
+            echo "::group::Collector: ${name}"
+            if ! python "$script"; then
+              echo "::error::Collector ${name} (${script}) failed"
+              FAILED+=("$name")
+            fi
+            echo "::endgroup::"
+          }
 
-      - name: Validate and build dashboard data
-        run: python normalizers/build_dashboard.py
+          run_collector "fed_money_supply" "collectors/fed_money_supply.py"
+          run_collector "onchain_supply" "collectors/onchain_supply.py"
+          run_collector "treasury_reserves" "collectors/treasury_reserves.py"
+          run_collector "remittance_flows" "collectors/remittance_flows.py"
 
-      - name: Commit and push results
+          echo "failed=$(IFS=,; echo "${FAILED[*]}")" >> "$GITHUB_OUTPUT"
+
+      - name: Build dashboard data, record signal health, and build agent surfaces
+        run: |
+          python normalizers/build_dashboard.py
+          python normalizers/validate.py --report-only --failed "${{ steps.collectors.outputs.failed }}"
+          python scripts/build_agent_surface.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit and push healthy updates and signal_health.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/data/ docs/METHODOLOGY.md
+          git add data/ docs/data/ docs/METHODOLOGY.md docs/v1/ docs/llms.txt
           git add -f data/rails/summary.json docs/data/rails/summary.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
@@ -51,3 +73,11 @@ jobs:
             git commit -m "chore(data): monthly full data collection $(date -u +%Y-%m-%d)"
             git push
           fi
+
+      - name: Enforce collector and signal health gate
+        run: |
+          if [ -n "${{ steps.collectors.outputs.failed }}" ]; then
+            echo "::error::One or more collectors failed: ${{ steps.collectors.outputs.failed }}"
+            exit 1
+          fi
+          python normalizers/validate.py --failed "${{ steps.collectors.outputs.failed }}"

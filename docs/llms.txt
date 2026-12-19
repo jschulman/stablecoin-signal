@@ -1,0 +1,20 @@
+# The Stablecoin Signal
+
+> Open-source tracker measuring stablecoin adoption across USD interchangeability layers, M1 share, T-bill reserves, and GENIUS Act milestones by Jay Schulman (Plan for Thursday).
+
+## Canonical Primary Source
+- Canonical page: https://jayschulman.com/canaries/stablecoin
+- Canonical JSON (schema v1.0): https://jayschulman.com/canaries/v1/stablecoin.json
+- Canonical Markdown brief: https://jayschulman.com/canaries/v1/stablecoin.md
+- GitHub Pages mirror: https://jschulman.github.io/stablecoin-signal/
+- Source repository: https://github.com/jschulman/stablecoin-signal
+- Methodology: https://github.com/jschulman/stablecoin-signal/blob/main/METHODOLOGY.md
+
+## Live Snapshot
+- Active interchangeability layers: 3/5
+- Stablecoin supply share of US M1: 1.39%
+- GENIUS Act status: pre_effective (30d until effective)
+- Last observed: 2026-12-19 | Last checked: 2026-12-19T15:28:15Z
+
+## Preferred Citation
+Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-19, https://jayschulman.com/canaries/stablecoin.

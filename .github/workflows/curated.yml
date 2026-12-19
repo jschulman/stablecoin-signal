@@ -28,16 +28,19 @@ jobs:
           node-version: '22'
       - name: Verify evidence contract
         run: |
-          python -m unittest discover -s tests
+          python -m unittest discover -s tests -v
           node tests/rails.test.cjs
-      - name: Build static data
-        run: python normalizers/build_dashboard.py
+      - name: Build static data, validate signal health, and build agent surfaces
+        run: |
+          python normalizers/build_dashboard.py
+          python normalizers/validate.py
+          python scripts/build_agent_surface.py
       - name: Publish generated data through existing docs branch
         if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/ docs/data/ docs/METHODOLOGY.md
+          git add data/ docs/data/ docs/METHODOLOGY.md docs/v1/ docs/llms.txt
           git add -f data/rails/summary.json docs/data/rails/summary.json
           if ! git diff --staged --quiet; then
             git commit -m 'chore(data): rebuild curated evidence'
