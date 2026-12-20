@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "last_updated": "2026-12-19",
+    "last_updated": "2026-12-20",
     "source": "Congress.gov, Federal Register, OCC.gov, FDIC.gov, Treasury.gov",
-    "note": "Edit to update milestone statuses. Push to trigger rebuild."
+    "note": "last_updated is the date a person last reviewed milestones and rulemaking against sources; last_checked is the latest automated countdown run. Edit to update statuses and set last_updated. Push to trigger rebuild.",
+    "last_checked": "2026-12-20"
   },
   "act_name": "GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins)",
   "signed_date": "2025-07-18",
@@ -16,26 +17,27 @@
       "detail": "Bipartisan passage, signed by President"
     },
     {
-      "milestone": "FDIC proposed rulemaking for bank stablecoin issuance",
+      "milestone": "FDIC final rule for FDIC-supervised issuers",
       "deadline": null,
       "status": "done",
       "agency": "FDIC",
-      "detail": "Proposed February 2026, comment period open"
+      "detail": "Board approved December 10, 2026; published December 14, 2026; effective January 18, 2027",
+      "source_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured"
     },
     {
-      "milestone": "OCC guidance on national bank stablecoin activities",
+      "milestone": "OCC final rule for OCC-supervised issuers",
       "deadline": null,
       "status": "done",
       "agency": "OCC",
-      "detail": "Interpretive letters confirm custody and issuance"
+      "detail": "Published October 23, 2026; effective January 18, 2027",
+      "source_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the"
     },
     {
-      "milestone": "Final regulations issued by federal agencies",
-      "deadline": "2026-11",
+      "milestone": "Remaining federal final rules",
+      "deadline": null,
       "status": "in_progress",
-      "agency": "OCC/FDIC/Fed",
-      "detail": "Expected by November 2026 (18 months post-enactment)",
-      "days_remaining": 0
+      "agency": "Fed/NCUA/Treasury",
+      "detail": "OCC and FDIC are final. Federal Reserve, NCUA and Treasury issuance rules had proposals but no final rule in the Federal Register as of December 20, 2026"
     },
     {
       "milestone": "Effective date of Act",
@@ -50,7 +52,7 @@
       "deadline": "2026-07-18",
       "status": "pending",
       "agency": "Treasury",
-      "detail": "Treasury Secretary determines which foreign stablecoin regimes are compatible",
+      "detail": "Treasury Secretary determines which foreign stablecoin regimes are comparable. No determination found in the Federal Register as of December 20, 2026",
       "days_remaining": 0
     },
     {
@@ -58,7 +60,7 @@
       "deadline": null,
       "status": "pending",
       "agency": "OCC/FDIC",
-      "detail": "Awaiting final regulations"
+      "detail": "No approval found as of December 20, 2026"
     },
     {
       "milestone": "State regulatory certification of substantial similarity",
@@ -80,23 +82,46 @@
   "approved_issuers": [],
   "rulemaking_tracker": [
     {
-      "agency": "FDIC",
-      "stage": "proposed",
-      "published": "2026-01-15",
-      "comment_deadline": "2026-04-15",
-      "final_expected": "2026-09"
+      "agency": "OCC",
+      "stage": "final",
+      "published": "2026-10-23",
+      "next_action": "Effective 2027-01-18",
+      "source_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the"
     },
     {
-      "agency": "OCC",
-      "stage": "interpretive_letters",
-      "published": "2025-02-04",
-      "next_action": "Formal rulemaking expected 2026-Q2"
+      "agency": "FDIC",
+      "stage": "final",
+      "published": "2026-12-14",
+      "next_action": "Effective 2027-01-18",
+      "source_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25361/approval-requirements-for-issuance-of-payment-stablecoins-by-subsidiaries-of-fdic-supervised-insured"
     },
     {
       "agency": "Federal Reserve",
-      "stage": "pending",
-      "published": null,
-      "next_action": "Expected to issue proposed rule 2026-Q1"
+      "stage": "proposed",
+      "published": "2026-09-29",
+      "next_action": "Final rule pending",
+      "source_url": "https://www.federalregister.gov/documents/2026/09/29/2026-19860/implementing-the-federal-reserve-boards-responsibilities-under-the-genius-act"
+    },
+    {
+      "agency": "NCUA",
+      "stage": "proposed",
+      "published": "2026-05-18",
+      "next_action": "Final rule pending",
+      "source_url": "https://www.federalregister.gov/documents/2026/05/18/2026-09915/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the"
+    },
+    {
+      "agency": "Treasury (issuance, offer and sale)",
+      "stage": "proposed",
+      "published": "2026-08-18",
+      "next_action": "Final rule pending",
+      "source_url": "https://www.federalregister.gov/documents/2026/08/18/2026-16796/genius-act-regulations-on-payment-stablecoin-issuance-offer-and-sale"
+    },
+    {
+      "agency": "Treasury (state-regime principles)",
+      "stage": "proposed",
+      "published": "2026-04-03",
+      "next_action": "Final rule pending",
+      "source_url": "https://www.federalregister.gov/documents/2026/04/03/2026-06489/genius-act-broad-based-principles-for-determining-whether-a-state-level-regulatory-regime-is"
     }
   ],
   "days_until_effective": 30,

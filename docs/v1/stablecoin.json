@@ -17,8 +17,8 @@
   },
   "citation": "Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-20, https://jayschulman.com/canaries/stablecoin.",
   "provenance": {
-    "source_commit": "782fad6",
-    "last_checked": "2026-12-20T11:53:42Z",
+    "source_commit": "37b3411",
+    "last_checked": "2026-12-20T18:54:06Z",
     "last_observed": "2026-12-20",
     "source_dates": {
       "supply": "2026-12-20",
@@ -26,7 +26,7 @@
       "wallets": "2026-02-26",
       "remittance": "2026-02-26",
       "adoption": "2026-05-29",
-      "regulatory": "2026-12-19",
+      "regulatory": "2026-12-20",
       "treasury": "2026-11-30",
       "tax": "2026-02-26"
     },
@@ -54,7 +54,8 @@
       "wallets reviewed 2026-12-19. A person can hold several wallets. This filing does not measure all stablecoins, US residency or habitual spending.",
       "- [Global wallets holding more than 10 USDC at quarter end](https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm) \u00b7 7.35 million wallets \u00b7 quarter ended 2026-09-30",
       "remittance reviewed 2026-12-19. Global cross-border volume includes business payments and multiple origins. It cannot supply a US outbound consumer remittance denominator or stablecoin share.",
-      "- [Wise global cross-border volume](https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00) \u00b7 71.7 billion USD \u00b7 quarter ended 2026-09-30"
+      "- [Wise global cross-border volume](https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00) \u00b7 71.7 billion USD \u00b7 quarter ended 2026-09-30",
+      "Commercial volume vs. ACH is contested: for 2025-12, estimates range from 0.45% to 1.68%. Do not cite key_metrics.commercial_pct_of_ach alone."
     ]
   },
   "data": {
@@ -81,6 +82,18 @@
       "western_union_surpassed": "watching",
       "one_pct_ach": "watching",
       "top25_bank_custody": "not_triggered"
+    },
+    "contested_metrics": {
+      "commercial_pct_of_ach": {
+        "period": "2025-12",
+        "low_pct": 0.45,
+        "high_pct": 1.68,
+        "curated_pct": 1.68,
+        "cross_check_pct": 0.45,
+        "cross_check_source": "McKinsey & Company x Artemis Analytics, \"Stablecoins in payments: What the raw transaction numbers miss\"",
+        "cross_check_url": "https://www.mckinsey.com/featured-insights/week-in-charts/stablecoins-find-their-niche",
+        "note": "Two estimates of the same categories disagree; do not cite either alone."
+      }
     },
     "genius_act": {
       "effective_date_estimate": "2027-01-18",
@@ -111,7 +124,7 @@
       "schema_version": "1.0",
       "canary": "stablecoin",
       "as_of": "2026-12-20",
-      "last_checked": "2026-12-20T11:53:42Z",
+      "last_checked": "2026-12-20T18:54:06Z",
       "last_observed": "2026-12-20",
       "ok": true,
       "gate": "pass",
@@ -127,7 +140,7 @@
         "onchain_supply": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-12-20",
           "age_days": 0,
           "n_records": 24,
@@ -144,7 +157,7 @@
         "fed_money_supply": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-12-02",
           "age_days": 18,
           "n_records": 24,
@@ -161,12 +174,13 @@
         "regulatory_milestones": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T11:53:42Z",
-          "last_observed": "2026-12-19",
-          "age_days": 1,
+          "last_checked": "2026-12-20T18:54:06Z",
+          "last_observed": "2026-12-20",
+          "age_days": 0,
           "n_records": 9,
           "n_nonzero": 9,
           "effective_status": "pre_effective",
+          "review_overdue": false,
           "days_until_effective": 30,
           "checks": {
             "present": true,
@@ -180,7 +194,7 @@
         "treasury_reserves": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-11-30",
           "age_days": 20,
           "n_records": 10,
@@ -218,7 +232,7 @@
               "source_url": "https://www.circle.com/executiveinsights/circle-2026-year-in-review"
             }
           ],
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 9,
@@ -247,7 +261,7 @@
               "source_url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm"
             }
           ],
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 9,
@@ -276,7 +290,7 @@
               "source_url": "https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00"
             }
           ],
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 8,
@@ -297,7 +311,7 @@
           "review_age_days": 1,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 1,
@@ -318,7 +332,7 @@
           "review_age_days": 1,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-05-29",
           "age_days": 205,
           "n_records": 5,
@@ -339,7 +353,7 @@
           "review_age_days": 1,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-20T11:53:42Z",
+          "last_checked": "2026-12-20T18:54:06Z",
           "last_observed": "2026-12-19",
           "age_days": 1,
           "n_records": 3,

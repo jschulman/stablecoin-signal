@@ -8,7 +8,7 @@
       "wallets": "2026-02-26",
       "remittance": "2026-02-26",
       "adoption": "2026-05-29",
-      "regulatory": "2026-12-19",
+      "regulatory": "2026-12-20",
       "treasury": "2026-11-30",
       "tax": "2026-02-26"
     },
@@ -38,5 +38,17 @@
     "western_union_surpassed": "watching",
     "one_pct_ach": "watching",
     "top25_bank_custody": "not_triggered"
+  },
+  "contested_metrics": {
+    "commercial_pct_of_ach": {
+      "period": "2025-12",
+      "low_pct": 0.45,
+      "high_pct": 1.68,
+      "curated_pct": 1.68,
+      "cross_check_pct": 0.45,
+      "cross_check_source": "McKinsey & Company x Artemis Analytics, \"Stablecoins in payments: What the raw transaction numbers miss\"",
+      "cross_check_url": "https://www.mckinsey.com/featured-insights/week-in-charts/stablecoins-find-their-niche",
+      "note": "Two estimates of the same categories disagree; do not cite either alone."
+    }
   }
 }

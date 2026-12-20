@@ -3,7 +3,7 @@ canonical_url: https://jayschulman.com/canaries/stablecoin
 data_url: https://jayschulman.com/canaries/v1/stablecoin.json
 schema_version: "1.0"
 last_observed: 2026-12-20
-last_checked: 2026-12-20T11:53:42Z
+last_checked: 2026-12-20T18:54:06Z
 author: Jay Schulman
 license: MIT
 ---
@@ -36,7 +36,7 @@ license: MIT
 - **wallets**: 2026-02-26
 - **remittance**: 2026-02-26
 - **adoption**: 2026-05-29
-- **regulatory**: 2026-12-19
+- **regulatory**: 2026-12-20
 - **treasury**: 2026-11-30
 - **tax**: 2026-02-26
 
@@ -53,6 +53,8 @@ wallets reviewed 2026-12-19. A person can hold several wallets. This filing does
 remittance reviewed 2026-12-19. Global cross-border volume includes business payments and multiple origins. It cannot supply a US outbound consumer remittance denominator or stablecoin share.
 
 - [Wise global cross-border volume](https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00) · 71.7 billion USD · quarter ended 2026-09-30
+
+Commercial volume vs. ACH is contested: for 2025-12, estimates range from 0.45% to 1.68%. Do not cite key_metrics.commercial_pct_of_ach alone.
 
 Full methodology: https://github.com/jschulman/stablecoin-signal/blob/main/METHODOLOGY.md
 

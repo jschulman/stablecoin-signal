@@ -83,6 +83,28 @@ def compute_canary_status(adoption):
     return status
 
 
+def compute_contested_commercial_share(volume):
+    """Pair the curated ACH share with its latest cross-check for the same month, or None."""
+    checks = [c for c in volume.get("cross_checks", []) if c.get("implied_pct_of_ach") is not None]
+    if not checks:
+        return None
+    check = max(checks, key=lambda c: c.get("period", ""))
+    row = next((r for r in volume.get("monthly", []) if r.get("date") == check.get("period")), None)
+    if row is None or row.get("commercial_pct_of_ach") is None:
+        return None
+    values = sorted([check["implied_pct_of_ach"], row["commercial_pct_of_ach"]])
+    return {
+        "period": check["period"],
+        "low_pct": values[0],
+        "high_pct": values[1],
+        "curated_pct": row["commercial_pct_of_ach"],
+        "cross_check_pct": check["implied_pct_of_ach"],
+        "cross_check_source": check.get("source"),
+        "cross_check_url": check.get("url"),
+        "note": "Two estimates of the same categories disagree; do not cite either alone.",
+    }
+
+
 def compute_days_until_effective(regulatory):
     """Compute days until GENIUS Act effective date."""
     # Use pre-computed value if available
@@ -178,6 +200,9 @@ def build_signal(as_of=None):
         "key_metrics": key_metrics,
         "canary_status": canary_status,
     }
+    contested = compute_contested_commercial_share(volume)
+    if contested:
+        signal["contested_metrics"] = {"commercial_pct_of_ach": contested}
 
     return signal
 

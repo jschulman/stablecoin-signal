@@ -149,6 +149,10 @@ def _check_regulatory(data, ref_date, now_iso, failed):
     eff_status = data.get("effective_status")
     last_observed = meta.get("last_updated")
     age_days = _days_old(last_observed, ref_date)
+    # Countdown freshness and human review are separate: a run cannot make old statuses current.
+    last_run = meta.get("last_checked", last_observed)
+    run_age = _days_old(last_run, ref_date)
+    review_overdue = age_days is None or age_days > CURATED_REVIEW_CADENCE_DAYS
 
     has_valid_state = (
         isinstance(days_until, int)
@@ -159,7 +163,7 @@ def _check_regulatory(data, ref_date, now_iso, failed):
         "present": True,
         "min_records": len(milestones) >= 1,
         "has_nonzero": has_valid_state,
-        "fresh": age_days is not None and age_days <= 14,
+        "fresh": run_age is not None and run_age <= 14,
         "collector_ok": not failed,
     }
     ok = all(checks.values())
@@ -169,7 +173,9 @@ def _check_regulatory(data, ref_date, now_iso, failed):
     if not checks["has_nonzero"]:
         reasons.append("missing valid days_until_effective / effective_status")
     if not checks["fresh"]:
-        reasons.append(f"stale observation ({last_observed}, {age_days}d old, max 14d)")
+        reasons.append(f"stale countdown run ({last_run}, {run_age}d old, max 14d)")
+    if review_overdue:
+        reasons.append(f"milestone review overdue ({last_observed}, {age_days}d > {CURATED_REVIEW_CADENCE_DAYS}d cadence)")
 
     return {
         "kind": "automated",
@@ -180,6 +186,7 @@ def _check_regulatory(data, ref_date, now_iso, failed):
         "n_records": len(milestones),
         "n_nonzero": len(milestones) if has_valid_state else 0,
         "effective_status": eff_status,
+        "review_overdue": review_overdue,
         "days_until_effective": days_until,
         "checks": checks,
         "reason": "; ".join(reasons) if reasons else "healthy",
@@ -350,7 +357,7 @@ def validate(base_dir=None, as_of=None, failed_collectors=None):
     ]
     curated_overdue = [
         k for k, r in signals.items()
-        if r["kind"] == "curated" and r.get("review_overdue")
+        if r.get("review_overdue")
     ]
     observed_dates = [
         _parse_date(r.get("last_observed"))

@@ -115,6 +115,31 @@ class TestRegulatoryEffectiveStatus(unittest.TestCase):
         pre = rm.process(self._sample_data(), as_of=datetime(2026, 12, 19, 12, 0, tzinfo=timezone.utc))
         self.assertEqual(pre["effective_status"], "pre_effective")
         self.assertEqual(pre["days_until_effective"], 30)
+        self.assertEqual(pre["metadata"]["last_checked"], "2026-12-19")
+
+    def test_countdown_run_never_advances_review_date(self):
+        rm = _load_module("ss_reg_review", "collectors/regulatory_milestones.py")
+        data = self._sample_data()
+        data["metadata"] = {"last_updated": "2026-10-12"}
+        out = rm.process(data, as_of=datetime(2027, 2, 1, tzinfo=timezone.utc))
+        self.assertEqual(out["metadata"]["last_updated"], "2026-10-12")
+        val = _load_module("ss_val_review", "normalizers/validate.py")
+        row = val._check_regulatory(out, datetime(2027, 2, 1).date(), "2027-02-01T00:00:00Z", False)
+        self.assertTrue(row["ok"])
+        self.assertTrue(row["review_overdue"])
+
+    def test_contested_share_compares_the_same_month(self):
+        cs = _load_module("ss_contested", "normalizers/composite_signal.py")
+        vol = {
+            "monthly": [{"date": "2025-12", "commercial_pct_of_ach": 1.68}, {"date": "2026-02", "commercial_pct_of_ach": 1.83}],
+            "cross_checks": [{"period": "2025-12", "implied_pct_of_ach": 0.45}],
+        }
+        out = cs.compute_contested_commercial_share(vol)
+        self.assertEqual((out["period"], out["low_pct"], out["high_pct"]), ("2025-12", 0.45, 1.68))
+        self.assertIsNone(cs.compute_contested_commercial_share({"monthly": vol["monthly"]}))
+
+    def test_lifecycle_after_effective_date(self):
+        rm = _load_module("ss_reg_late", "collectors/regulatory_milestones.py")
 
         eff_day = rm.process(self._sample_data(), as_of=datetime(2027, 1, 18, 12, 0, tzinfo=timezone.utc))
         self.assertEqual(eff_day["effective_status"], "effective")

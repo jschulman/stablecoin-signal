@@ -118,7 +118,8 @@ def process(data, as_of=None):
     # Update metadata
     if "metadata" not in data:
         data["metadata"] = {}
-    data["metadata"]["last_updated"] = now.strftime("%Y-%m-%d")
+    # last_updated is the human review date; a countdown run must never advance it.
+    data["metadata"]["last_checked"] = now.strftime("%Y-%m-%d")
 
     return data
 

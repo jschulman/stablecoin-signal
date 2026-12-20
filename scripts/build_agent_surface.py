@@ -114,6 +114,12 @@ def build(base_dir=None, as_of=None):
         caveats.append(f"{name} reviewed {row['reviewed_at']}. {row['comparison_gap']}")
         for obs in row["supplemental_observations"]:
             caveats.append(f"- [{obs['metric']}]({obs['source_url']}) · {obs['value']} {obs['unit']} · quarter ended {obs['period_end']}")
+    contested = (sig.get("contested_metrics") or {}).get("commercial_pct_of_ach")
+    if contested:
+        caveats.append(
+            f"Commercial volume vs. ACH is contested: for {contested['period']}, estimates range from "
+            f"{contested['low_pct']}% to {contested['high_pct']}%. Do not cite key_metrics.commercial_pct_of_ach alone."
+        )
     if curated_overdue:
         caveats.append(
             f"Curated domains overdue for 90-day review: {', '.join(curated_overdue)}. "
@@ -162,6 +168,7 @@ def build(base_dir=None, as_of=None):
             "layers_summary": layers,
             "key_metrics": km,
             "canary_status": canaries,
+            "contested_metrics": sig.get("contested_metrics") or {},
             "genius_act": {
                 "effective_date_estimate": reg.get("effective_date_estimate"),
                 "days_until_effective": eff_days,
