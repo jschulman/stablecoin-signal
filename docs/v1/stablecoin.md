@@ -3,7 +3,7 @@ canonical_url: https://jayschulman.com/canaries/stablecoin
 data_url: https://jayschulman.com/canaries/v1/stablecoin.json
 schema_version: "1.0"
 last_observed: 2026-12-19
-last_checked: 2026-12-20T01:15:29Z
+last_checked: 2026-12-20T01:16:00Z
 author: Jay Schulman
 license: MIT
 ---
