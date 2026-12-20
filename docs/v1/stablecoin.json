@@ -15,13 +15,13 @@
     "url": "https://jayschulman.com/proof",
     "affiliation": "Principal & National Leader of Blockchain and Digital Assets, RSM US LLP"
   },
-  "citation": "Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-19, https://jayschulman.com/canaries/stablecoin.",
+  "citation": "Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-20, https://jayschulman.com/canaries/stablecoin.",
   "provenance": {
-    "source_commit": "abebad4",
-    "last_checked": "2026-12-20T01:16:00Z",
-    "last_observed": "2026-12-19",
+    "source_commit": "782fad6",
+    "last_checked": "2026-12-20T11:53:42Z",
+    "last_observed": "2026-12-20",
     "source_dates": {
-      "supply": "2026-12-19",
+      "supply": "2026-12-20",
       "volume": "2026-02-26",
       "wallets": "2026-02-26",
       "remittance": "2026-02-26",
@@ -111,8 +111,8 @@
       "schema_version": "1.0",
       "canary": "stablecoin",
       "as_of": "2026-12-20",
-      "last_checked": "2026-12-20T01:16:00Z",
-      "last_observed": "2026-12-19",
+      "last_checked": "2026-12-20T11:53:42Z",
+      "last_observed": "2026-12-20",
       "ok": true,
       "gate": "pass",
       "collector_failures": [],
@@ -127,9 +127,9 @@
         "onchain_supply": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T01:16:00Z",
-          "last_observed": "2026-12-19",
-          "age_days": 1,
+          "last_checked": "2026-12-20T11:53:42Z",
+          "last_observed": "2026-12-20",
+          "age_days": 0,
           "n_records": 24,
           "n_nonzero": 24,
           "checks": {
@@ -144,7 +144,7 @@
         "fed_money_supply": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-12-02",
           "age_days": 18,
           "n_records": 24,
@@ -161,7 +161,7 @@
         "regulatory_milestones": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-12-19",
           "age_days": 1,
           "n_records": 9,
@@ -180,7 +180,7 @@
         "treasury_reserves": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-11-30",
           "age_days": 20,
           "n_records": 10,
@@ -218,7 +218,7 @@
               "source_url": "https://www.circle.com/executiveinsights/circle-2026-year-in-review"
             }
           ],
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 9,
@@ -247,7 +247,7 @@
               "source_url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm"
             }
           ],
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 9,
@@ -276,7 +276,7 @@
               "source_url": "https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00"
             }
           ],
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 8,
@@ -297,7 +297,7 @@
           "review_age_days": 1,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-02-26",
           "age_days": 297,
           "n_records": 1,
@@ -318,7 +318,7 @@
           "review_age_days": 1,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-05-29",
           "age_days": 205,
           "n_records": 5,
@@ -339,7 +339,7 @@
           "review_age_days": 1,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-20T01:16:00Z",
+          "last_checked": "2026-12-20T11:53:42Z",
           "last_observed": "2026-12-19",
           "age_days": 1,
           "n_records": 3,
