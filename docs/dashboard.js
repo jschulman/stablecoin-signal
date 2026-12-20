@@ -170,7 +170,7 @@
       if (layer.reviewed_at) {
         content.appendChild(el("div", { className: "ladder-signal", textContent: layer.evidence + " Scoped review: " + layer.reviewed_at + "." }));
         if (layer.source_url && /^https:\/\//.test(layer.source_url)) {
-          content.appendChild(el("a", { href: layer.source_url, textContent: "Primary source (" + layer.source_date + ")", rel: "noopener" }));
+          content.appendChild(el("a", { href: layer.source_url, textContent: layer.source_date ? "Primary source (" + layer.source_date + ")" : "Primary source (undated)", rel: "noopener" }));
         }
       }
       step.appendChild(content);
@@ -877,6 +877,7 @@
       textContent: friction.charAt(0).toUpperCase() + friction.slice(1)
     }));
     container.appendChild(frictionDisplay);
+    if (data.friction_label) container.appendChild(el("p", { textContent: data.friction_label }));
 
     /* Signals list */
     if (data.signals && data.signals.length) {
@@ -886,11 +887,19 @@
         var li = el("li");
         li.appendChild(el("span", { textContent: s.signal }));
         var statusCls = "status-badge status-";
-        if (s.status === "passed" || s.status === "done" || s.status === "resolved") statusCls += "established";
-        else if (s.status === "in_progress" || s.status === "pending") statusCls += "emerging";
+        if (s.status === "passed" || s.status === "done" || s.status === "resolved" || s.status === "available") statusCls += "established";
+        else if (s.status === "in_progress" || s.status === "pending" || s.status === "proposed") statusCls += "emerging";
         else statusCls += "not_started";
         li.appendChild(el("span", { className: statusCls, textContent: s.status || "--" }));
         list.appendChild(li);
+        if (s.note) {
+          var context = el("p", { className: "rails-note", textContent: s.note + " " });
+          if (s.source_url && /^https:\/\//.test(s.source_url)) {
+            context.appendChild(el("a", { href: s.source_url, textContent: "Source reviewed " + s.reviewed_at, rel: "noopener" }));
+          }
+          li.appendChild(context);
+          li.style.flexWrap = "wrap";
+        }
       }
       container.appendChild(list);
     }

@@ -29,10 +29,10 @@
         "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21951.html",
         "published_date": "2025-12-16"
       }],
-      "reviewed_at": "2026-10-17",
+      "reviewed_at": "2026-12-19",
       "recurring_evidence": {
         "status": "unknown",
-        "details": "Re-reviewed 2026-10-17. Visa has since reported broader global pilot growth, but no source provides two dated observations or volumes for either named US bank. Global annualized figures cannot be assigned to this US cohort.",
+        "details": "Re-reviewed 2026-12-19. Visa identifies the two banks and the start of settlement. The cited release does not report repeated bank-specific observations or volumes. Global annualized figures cannot be assigned to this US cohort.",
         "observation_dates": [],
         "source_ids": []
       },
@@ -69,23 +69,28 @@
       "stage": "limited-production",
       "stage_evidence": {
         "production_observed": true,
-        "details": "DTCC reported real transactions across several workflows during a several-hour production event. October 2026 was a planned service launch, not evidence of recurring use.",
-        "source_ids": ["dtcc-2026-07-15"]
+        "details": "DTCC reported real transactions across several workflows during a several-hour production event. DTCC confirmed the launch of its Tokenization Service on October 28, 2026.",
+        "source_ids": ["dtcc-2026-07-15", "dtcc-2026-10-28"]
       },
       "sources": [{
         "id": "dtcc-2026-07-15",
         "title": "DTCC turns tokenization into reality: production trades",
         "url": "https://www.dtcc.com/press-releases/2026/dtcc-turns-tokenization-into-reality",
         "published_date": "2026-07-15"
+      }, {
+        "id": "dtcc-2026-10-28",
+        "title": "DTCC Tokenization Service goes live",
+        "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
+        "published_date": "2026-10-28"
       }],
-      "reviewed_at": "2026-10-17",
-      "recurring_evidence": {"status": "unknown", "details": "Re-reviewed 2026-10-17. DTCC's current official hub still describes the service launch as expected in 4Q 2026; the July event alone does not establish sustained production activity.", "observation_dates": [], "source_ids": []},
+      "reviewed_at": "2026-12-19",
+      "recurring_evidence": {"status": "unknown", "details": "Re-reviewed 2026-12-19. The October launch announcement recalls the July trades. Service availability alone does not document a second dated trading observation.", "observation_dates": [], "source_ids": []},
       "volume": {"value": null, "unit": null, "period": null, "denominator": null, "source_ids": [], "note": "Event notional and eligible-market denominator were not disclosed. DTCC-wide figures are excluded."},
       "customer_visibility": "Institutional workflows; end-investor experience not established by this release.",
       "operating_evidence": {"availability": null, "cost_change": null, "prefunding_change": null, "note": "Potential efficiencies were described without measured event-level cost or prefunding outcomes."},
       "control_implications": ["Hypothesis: reconcile tokenized positions and entitlements to custody records.", "Hypothesis: assess asset conversion, wallet permissions, collateral movement and settlement evidence."],
       "procurement_evidence": {"status": "unknown", "details": "No assurance purchase or RSM engagement identified in this source.", "source_ids": []},
-      "next_review_question": "Verify launch status and dated repeat activity; do not promote stage when the planned launch date arrives."
+      "next_review_question": "Seek dated post-launch transactions, volumes and measured operational outcomes."
     },
     {
       "id": "visa-direct-inyo-prefunding",
@@ -110,10 +115,10 @@
         "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22851.html",
         "published_date": "2026-10-15"
       }],
-      "reviewed_at": "2026-10-17",
+      "reviewed_at": "2026-12-19",
       "recurring_evidence": {
         "status": "unknown",
-        "details": "The source describes commercial production and day-to-day operations but supplies only one dated observation, so repeat activity is not yet documented under this methodology.",
+        "details": "The October Visa announcement documents the first production deployment. It does not quantify repeated Inyo activity or measured funding savings.",
         "observation_dates": [],
         "source_ids": []
       },

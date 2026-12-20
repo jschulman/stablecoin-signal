@@ -1,5 +1,16 @@
 {
   "metadata": {
+    "reviewed_at": "2026-12-19",
+    "comparison_gap": "Global cross-border volume includes business payments and multiple origins. It cannot supply a US outbound consumer remittance denominator or stablecoin share.",
+    "supplemental_observations": [
+      {
+        "metric": "Wise global cross-border volume",
+        "value": 71.7,
+        "unit": "billion USD",
+        "period_end": "2026-09-30",
+        "source_url": "https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00"
+      }
+    ],
     "last_updated": "2026-02-26",
     "source": "World Bank Bilateral Remittance Matrix, Western Union (WU) and MoneyGram (MGI) quarterly earnings, Circle cross-border reports",
     "note": "Curated quarterly data. Edit to add new quarters. Push to trigger rebuild."

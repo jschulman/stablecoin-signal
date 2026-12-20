@@ -1,7 +1,7 @@
 import copy
 import json
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from normalizers.financial_rails import build_summary, validate
 
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class FinancialRailsTest(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT / 'data/rails/evidence.json').read_text())
-        self.today = date(2026, 10, 17)
+        self.today = max(date.fromisoformat(record["reviewed_at"]) for record in self.data["records"])
 
     def test_curated_mirror_and_conservative_stages(self):
         self.assertEqual(self.data, json.loads((ROOT / 'docs/data/rails/evidence.json').read_text()))
@@ -62,15 +62,31 @@ class FinancialRailsTest(unittest.TestCase):
             validate(self.data, self.today)
 
     def test_review_expiry_does_not_refresh_source(self):
-        result = build_summary(self.data, date(2026, 11, 17))
-        self.assertEqual(result['summary']['overdue_reviews'], 3)
-        self.assertEqual(result['metadata']['built_at'], '2026-11-17')
-        self.assertEqual(result['metadata']['latest_source_date'], '2026-10-15')
-        visa = next(r for r in result['records'] if r['id'] == 'visa-us-usdc-settlement')
-        self.assertEqual(visa['reviewed_at'], '2026-10-17')
-        self.assertGreater(visa['source_age_days'], 300)
-        boundary = build_summary(self.data, date(2026, 11, 16))
-        self.assertEqual(boundary['summary']['overdue_reviews'], 0)
+        for r in self.data["records"]:
+            r["reviewed_at"] = self.today.isoformat()
+        boundary_date = self.today + timedelta(days=self.data["metadata"]["review_cadence_days"])
+        result = build_summary(self.data, boundary_date + timedelta(days=1))
+        self.assertEqual(result["summary"]["overdue_reviews"], 3)
+        self.assertEqual(result["metadata"]["built_at"], (boundary_date + timedelta(days=1)).isoformat())
+        self.assertEqual(result["metadata"]["latest_source_date"], "2026-10-28")
+        visa = next(r for r in result["records"] if r["id"] == "visa-us-usdc-settlement")
+        self.assertEqual(visa["reviewed_at"], self.today.isoformat())
+        self.assertGreater(visa["source_age_days"], 300)
+        boundary = build_summary(self.data, boundary_date)
+        self.assertEqual(boundary["summary"]["overdue_reviews"], 0)
+
+    def test_tax_and_adoption_reviews_have_distinct_sources_and_baselines(self):
+        for path, vintage, items in [("tax/status.json", "2026-02-26", "signals"),
+                                     ("adoption/layers.json", "2026-05-29", "layers")]:
+            data = json.loads((ROOT / "data" / path).read_text())
+            self.assertEqual(data, json.loads((ROOT / "docs/data" / path).read_text()))
+            self.assertEqual(data["metadata"]["last_updated"], vintage)
+            for item in data[items]:
+                self.assertEqual(item["reviewed_at"], data["metadata"]["reviewed_at"])
+                self.assertTrue(item["source_url"].startswith("https://"))
+        dtc = next(r for r in self.data["records"] if r["id"] == "dtcc-tokenized-production-event")
+        self.assertIn("dtcc-2026-10-28", dtc["stage_evidence"]["source_ids"])
+        self.assertEqual(dtc["recurring_evidence"]["status"], "unknown")
 
     def test_duplicate_event_rejected_across_categories(self):
         duplicate = copy.deepcopy(self.data['records'][0])
@@ -80,7 +96,7 @@ class FinancialRailsTest(unittest.TestCase):
             validate(self.data, self.today)
 
     def test_schema_rejects_invalid_dates_sources_and_enums(self):
-        changes = [('stage', 'mainstream'), ('reviewed_at', '2026-10-18'), ('event_date', 'yesterday')]
+        changes = [('stage', 'mainstream'), ('reviewed_at', (self.today + timedelta(days=1)).isoformat()), ('event_date', 'yesterday')]
         for key, value in changes:
             with self.subTest(key=key):
                 data = copy.deepcopy(self.data)

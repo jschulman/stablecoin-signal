@@ -2,7 +2,8 @@
   "metadata": {
     "last_updated": "2026-05-29",
     "source": "Manual curation from news, product announcements, regulatory filings",
-    "note": "Legacy layer assessment remains dated May 29, 2026. Individual reviewed_at fields identify scoped corrections; the Financial Rails pilot separately tracks backend adoption."
+    "note": "The May 29 vintage applies to the legacy series. This review covers the five layer thresholds. Historical events and secondary indicators have separate vintages. A threshold without cited evidence remains unconfirmed.",
+    "reviewed_at": "2026-12-19"
   },
   "layers": [
     {
@@ -11,7 +12,10 @@
       "status": "emerging",
       "key_signal": "Banks offering stablecoin custody",
       "threshold": "3+ top-25 US banks offer USDC accounts",
-      "evidence": "GENIUS Act signed July 2025. FDIC proposed rulemaking for bank-issued stablecoins Feb 2026. Crypto-native platforms (Coinbase, Anchorage) offer custody. Traditional banks not yet live with consumer stablecoin accounts."
+      "evidence": "The OCC confirmed authority for custody and certain stablecoin activities. Regulatory permission alone cannot establish three top-25 banks offering USDC accounts.",
+      "reviewed_at": "2026-12-19",
+      "source_url": "https://www.occ.gov/news-issuances/news-releases/2025/nr-occ-2025-16.html",
+      "source_date": "2025-03-07"
     },
     {
       "number": 2,
@@ -19,7 +23,10 @@
       "status": "emerging",
       "key_signal": "Payroll in stablecoins",
       "threshold": "Major payroll platform offers stablecoin disbursement",
-      "evidence": "Deel offers USDC payroll for international contractors. Request Finance enables crypto payroll. No major US payroll platform (ADP, Gusto) offers it to domestic W-2 employees yet."
+      "evidence": "Deel documents USDC withdrawals for independent contractors. This is a withdrawal option after earnings accrue. Domestic W-2 payroll disbursement remains unverified.",
+      "reviewed_at": "2026-12-19",
+      "source_url": "https://help.letsdeel.com/hc/en-gb/articles/23524211726481-How-to-Withdraw-Money-Using-Stablecoins-Transfer",
+      "source_date": "2026-07-29"
     },
     {
       "number": 3,
@@ -27,15 +34,21 @@
       "status": "emerging",
       "key_signal": "Merchant acceptance",
       "threshold": "Top-20 US retailer accepts stablecoin natively",
-      "evidence": "Stripe re-enabled stablecoin payments Oct 2024. Shopify accepts USDC via plugins. Visa settling with USDC on Solana. No major retailer accepts directly without payment processor conversion."
+      "evidence": "Shopify Payments documents USDC checkout for eligible merchants and a choice of payout methods. The guide does not identify a qualifying top-20 US retailer.",
+      "reviewed_at": "2026-12-19",
+      "source_url": "https://help.shopify.com/en/manual/payments/shopify-payments/local-payment-methods/usdc-payments",
+      "source_date": null
     },
     {
       "number": 4,
       "name": "Borrow",
-      "status": "not_started",
+      "status": "unknown",
       "key_signal": "Lending equivalence",
       "threshold": "Bank treats USDC as USD-equivalent collateral",
-      "evidence": "DeFi lending (Aave, Compound) treats stablecoins as near-equivalent. No US bank offers USD-equivalent lending against stablecoin collateral."
+      "evidence": "Coinbase documents USDC borrowing against other crypto assets via Morpho. This provides no measurement of banks accepting USDC as dollar-equivalent collateral.",
+      "reviewed_at": "2026-12-19",
+      "source_url": "https://help.coinbase.com/en/coinbase/trading-and-funding/loan/loan-intro",
+      "source_date": null
     },
     {
       "number": 5,
@@ -43,8 +56,8 @@
       "status": "unknown",
       "key_signal": "Consumer abstraction unmeasured",
       "threshold": "Consumer surveys show <50% know which currency they used",
-      "evidence": "The consumer-awareness threshold has no cited survey measurement. Separately, Visa reported on December 16, 2025 that US banks had begun USDC settlement with the cardholder experience unchanged. Backend abstraction exists in this scoped example; it does not establish consumer currency, tax or cash equivalence.",
-      "reviewed_at": "2026-09-25",
+      "evidence": "Visa describes unchanged cardholder experience with bank-side USDC settlement. It reports no survey of which currency consumers believed they used.",
+      "reviewed_at": "2026-12-19",
       "source_url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21951.html",
       "source_date": "2025-12-16"
     }
@@ -53,13 +66,43 @@
     "name": "Payroll",
     "description": "When a major US payroll platform allows employers to pay in stablecoins and employees to spend without converting, the off-ramp has started dissolving.",
     "status": "not_triggered",
-    "watch": ["ADP", "Gusto", "Deel", "Rippling", "Paychex"]
+    "watch": [
+      "ADP",
+      "Gusto",
+      "Deel",
+      "Rippling",
+      "Paychex"
+    ],
+    "reviewed_at": "2026-12-19",
+    "note": "The cited contractor withdrawal option alone does not meet the payroll threshold."
   },
   "secondary_canaries": [
-    { "name": "Tax equivalence", "signal": "IRS treats regulated stablecoins as cash equivalents", "status": "not_triggered" },
-    { "name": "Stablecoin > Western Union", "signal": "Cross-border remittance displacement proven", "status": "triggered", "date": "2025-Q3" },
-    { "name": "1% of ACH", "signal": "Commercial payment rail competition is real", "status": "watching", "date": "2024-12", "reviewed_at": "2026-10-15", "note": "Re-tested 2026-10-15. Triggered 2024-12 on the curated commercial estimate; the McKinsey x Artemis payment-only measure (~$390B annualized as of Dec 2025, ~$32.5B/month) puts the same categories at ~0.45% of ACH; the curated series shows $120B for that month. Held at watching until the two series reconcile. See onchain/volume.json cross_checks." },
-    { "name": "Top-25 bank custody", "signal": "Traditional financial system has absorbed stablecoins", "status": "not_triggered" }
+    {
+      "name": "Tax equivalence",
+      "signal": "IRS treats regulated stablecoins as cash equivalents",
+      "status": "not_triggered"
+    },
+    {
+      "name": "Stablecoin > Western Union",
+      "signal": "Check like-for-like cross-border remittance flows against Western Union",
+      "status": "watching",
+      "date": "2025-Q3",
+      "reviewed_at": "2026-12-19",
+      "note": "The curated series first crossed in Q3 2025. This comparison alone cannot demonstrate that remittance customers switched providers. Comparable corridor and customer evidence remains unconfirmed."
+    },
+    {
+      "name": "1% of ACH",
+      "signal": "Commercial payment rail competition is real",
+      "status": "watching",
+      "date": "2024-12",
+      "reviewed_at": "2026-10-15",
+      "note": "Re-tested 2026-10-15. Triggered 2024-12 on the curated commercial estimate; the McKinsey x Artemis payment-only measure (~$390B annualized as of Dec 2025, ~$32.5B/month) puts the same categories at ~0.45% of ACH; the curated series shows $120B for that month. Held at watching until the two series reconcile. See onchain/volume.json cross_checks."
+    },
+    {
+      "name": "Top-25 bank custody",
+      "signal": "Traditional financial system has absorbed stablecoins",
+      "status": "not_triggered"
+    }
   ],
   "events": [
     { "date": "2023-09-07", "layer": 3, "event": "Visa begins settling with USDC on Solana", "source": "Visa blog", "significance": "high" },

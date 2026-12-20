@@ -3,7 +3,7 @@ canonical_url: https://jayschulman.com/canaries/stablecoin
 data_url: https://jayschulman.com/canaries/v1/stablecoin.json
 schema_version: "1.0"
 last_observed: 2026-12-19
-last_checked: 2026-12-19T15:36:07Z
+last_checked: 2026-12-20T01:15:29Z
 author: Jay Schulman
 license: MIT
 ---
@@ -27,7 +27,7 @@ license: MIT
 
 ## Summary
 
-3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: not_started, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (30d until effective).
+3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (30d until effective).
 
 ## Source Dates & Caveats
 
@@ -40,7 +40,19 @@ license: MIT
 - **treasury**: 2026-11-30
 - **tax**: 2026-02-26
 
-Curated domains overdue for 90-day review: volume, wallets, remittance, tax, adoption, rails. Refer to provenance.source_dates for exact observation dates.
+volume reviewed 2026-12-19. The ACH total covers a quarter. USDC activity includes noncommercial transfers. These figures cannot update monthly commercial share.
+
+- [US ACH network value](https://www.nacha.org/news/same-day-ach-growth-propels-ach-network-forward-third-quarter-2026) · 25.6 trillion USD · quarter ended 2026-09-30
+
+- [Global USDC onchain volume](https://www.circle.com/executiveinsights/circle-2026-year-in-review) · 13.9 trillion USD · quarter ended 2026-09-30
+
+wallets reviewed 2026-12-19. A person can hold several wallets. This filing does not measure all stablecoins, US residency or habitual spending.
+
+- [Global wallets holding more than 10 USDC at quarter end](https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm) · 7.35 million wallets · quarter ended 2026-09-30
+
+remittance reviewed 2026-12-19. Global cross-border volume includes business payments and multiple origins. It cannot supply a US outbound consumer remittance denominator or stablecoin share.
+
+- [Wise global cross-border volume](https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00) · 71.7 billion USD · quarter ended 2026-09-30
 
 Full methodology: https://github.com/jschulman/stablecoin-signal/blob/main/METHODOLOGY.md
 

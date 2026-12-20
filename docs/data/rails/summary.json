@@ -5,8 +5,8 @@
     "review_cadence_days": 30,
     "coverage_note": "Three sourced initiatives. Tokenized fund activity remains unmeasured. Record counts are coverage counts, not market penetration.",
     "built_at": "2026-12-19",
-    "latest_source_date": "2026-10-15",
-    "oldest_review_date": "2026-10-17",
+    "latest_source_date": "2026-10-28",
+    "oldest_review_date": "2026-12-19",
     "volume_aggregation": "none: heterogeneous and potentially overlapping workflows"
   },
   "summary": {
@@ -25,7 +25,7 @@
       "securities-collateral": 1,
       "fund-operations": 0
     },
-    "overdue_reviews": 3,
+    "overdue_reviews": 0,
     "recurring_records": 0,
     "unknown_volume_records": 3
   },
@@ -53,9 +53,10 @@
       "stage": "limited-production",
       "stage_evidence": {
         "production_observed": true,
-        "details": "DTCC reported real transactions across several workflows during a several-hour production event. October 2026 was a planned service launch, not evidence of recurring use.",
+        "details": "DTCC reported real transactions across several workflows during a several-hour production event. DTCC confirmed the launch of its Tokenization Service on October 28, 2026.",
         "source_ids": [
-          "dtcc-2026-07-15"
+          "dtcc-2026-07-15",
+          "dtcc-2026-10-28"
         ]
       },
       "sources": [
@@ -64,12 +65,18 @@
           "title": "DTCC turns tokenization into reality: production trades",
           "url": "https://www.dtcc.com/press-releases/2026/dtcc-turns-tokenization-into-reality",
           "published_date": "2026-07-15"
+        },
+        {
+          "id": "dtcc-2026-10-28",
+          "title": "DTCC Tokenization Service goes live",
+          "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
+          "published_date": "2026-10-28"
         }
       ],
-      "reviewed_at": "2026-10-17",
+      "reviewed_at": "2026-12-19",
       "recurring_evidence": {
         "status": "unknown",
-        "details": "Re-reviewed 2026-10-17. DTCC's current official hub still describes the service launch as expected in 4Q 2026; the July event alone does not establish sustained production activity.",
+        "details": "Re-reviewed 2026-12-19. The October launch announcement recalls the July trades. Service availability alone does not document a second dated trading observation.",
         "observation_dates": [],
         "source_ids": []
       },
@@ -97,11 +104,11 @@
         "details": "No assurance purchase or RSM engagement identified in this source.",
         "source_ids": []
       },
-      "next_review_question": "Verify launch status and dated repeat activity; do not promote stage when the planned launch date arrives.",
-      "review_age_days": 63,
-      "review_due": "2026-11-16",
-      "review_status": "overdue",
-      "source_age_days": 157
+      "next_review_question": "Seek dated post-launch transactions, volumes and measured operational outcomes.",
+      "review_age_days": 0,
+      "review_due": "2027-01-18",
+      "review_status": "current",
+      "source_age_days": 52
     },
     {
       "id": "visa-direct-inyo-prefunding",
@@ -136,10 +143,10 @@
           "published_date": "2026-10-15"
         }
       ],
-      "reviewed_at": "2026-10-17",
+      "reviewed_at": "2026-12-19",
       "recurring_evidence": {
         "status": "unknown",
-        "details": "The source describes commercial production and day-to-day operations but supplies only one dated observation, so repeat activity is not yet documented under this methodology.",
+        "details": "The October Visa announcement documents the first production deployment. It does not quantify repeated Inyo activity or measured funding savings.",
         "observation_dates": [],
         "source_ids": []
       },
@@ -168,9 +175,9 @@
         "source_ids": []
       },
       "next_review_question": "Seek a second dated production observation, Inyo-specific volume, eligible geographies, and measured liquidity or funding-window outcomes.",
-      "review_age_days": 63,
-      "review_due": "2026-11-16",
-      "review_status": "overdue",
+      "review_age_days": 0,
+      "review_due": "2027-01-18",
+      "review_status": "current",
       "source_age_days": 65
     },
     {
@@ -206,10 +213,10 @@
           "published_date": "2025-12-16"
         }
       ],
-      "reviewed_at": "2026-10-17",
+      "reviewed_at": "2026-12-19",
       "recurring_evidence": {
         "status": "unknown",
-        "details": "Re-reviewed 2026-10-17. Visa has since reported broader global pilot growth, but no source provides two dated observations or volumes for either named US bank. Global annualized figures cannot be assigned to this US cohort.",
+        "details": "Re-reviewed 2026-12-19. Visa identifies the two banks and the start of settlement. The cited release does not report repeated bank-specific observations or volumes. Global annualized figures cannot be assigned to this US cohort.",
         "observation_dates": [],
         "source_ids": []
       },
@@ -238,9 +245,9 @@
         "source_ids": []
       },
       "next_review_question": "Seek dated US-bank repeat usage, volumes, corridors, and measured operating outcomes.",
-      "review_age_days": 63,
-      "review_due": "2026-11-16",
-      "review_status": "overdue",
+      "review_age_days": 0,
+      "review_due": "2027-01-18",
+      "review_status": "current",
       "source_age_days": 368
     }
   ]

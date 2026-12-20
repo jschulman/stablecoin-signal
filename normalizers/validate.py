@@ -219,7 +219,19 @@ def _check_curated(name, data, rows_key, ref_date, now_iso, failed, cadence_days
         n_records = 1 if bool(data.get("current_friction")) else 0
 
     age_days = _days_old(last_observed, ref_date)
-    overdue = age_days is None or age_days > cadence_days
+    reviewed = meta.get("reviewed_at", last_observed)
+    review_date = _parse_date(reviewed)
+    review_age = (ref_date - review_date).days if review_date else None
+    overdue = review_age is None or not 0 <= review_age <= cadence_days
+    gap = meta.get("comparison_gap")
+    observations = meta.get("supplemental_observations", [])
+    if gap and (not isinstance(observations, list) or not observations or any(
+        not isinstance(row, dict) or not str(row.get("source_url", "")).startswith("https://")
+        or not _parse_date(row.get("period_end")) or not review_date
+        or _parse_date(row["period_end"]) > review_date for row in observations
+    )):
+        overdue = True
+        observations = []
     checks = {
         "present": True,
         "min_records": n_records >= 1,
@@ -230,13 +242,17 @@ def _check_curated(name, data, rows_key, ref_date, now_iso, failed, cadence_days
     if failed:
         reasons.append("collector exited non-zero during run")
     if overdue:
-        reasons.append(f"curated review overdue ({last_observed}, {age_days}d > {cadence_days}d cadence)")
+        reasons.append(f"curated review overdue ({reviewed}, {review_age}d > {cadence_days}d cadence)")
 
     return {
         "kind": "curated",
         "ok": (not failed) and checks["present"] and checks["min_records"],
         "review_cadence_days": cadence_days,
         "review_overdue": overdue,
+        "reviewed_at": reviewed,
+        "review_age_days": review_age,
+        "comparison_gap": gap,
+        "supplemental_observations": observations,
         "last_checked": now_iso,
         "last_observed": last_observed,
         "age_days": age_days,
@@ -354,6 +370,7 @@ def validate(base_dir=None, as_of=None, failed_collectors=None):
         "collector_failures": sorted(failed_set),
         "scored_failures": scored_failures,
         "curated_overdue": curated_overdue,
+        "comparison_gaps": [name for name, row in signals.items() if row.get("comparison_gap")],
         "signals": signals,
     }
 

@@ -162,7 +162,7 @@ Tax treatment signals are tracked as binary milestones. Current status is assess
 
 | Friction Level | Criteria |
 |---------------|----------|
-| **High** | Every stablecoin conversion is a taxable event (current state) |
+| **High** | Dispositions can require tracking basis and proceeds even when no taxable gain results. Broker reporting thresholds do not establish taxpayer exemptions. |
 | **Medium** | De minimis exemption exists for small transactions |
 | **Low** | Regulated stablecoins treated as cash equivalents by IRS |
 | **None** | No tax distinction between USD and regulated stablecoins |
@@ -190,3 +190,7 @@ Tax treatment signals are tracked as binary milestones. Current status is assess
 - **Not a stablecoin comparison tool.** It tracks aggregate adoption, not individual issuer quality.
 - **Not global.** US market only.
 - **Not real-time.** Designed for tracking trends over months and years.
+
+### Review dates and comparable observations
+
+A curated review checks the source, denominator and scope. It leaves the historical observation date unchanged. The quarterly evidence in the volume, wallets and remittance metadata is supplementary. The underlying series stays at its last comparable observation, and the agent feed lists each missing comparison separately. No monthly commercial share, wallet habit rate or remittance share is extrapolated from a broader population. Reviews recur every 90 days, or 30 days for financial rails.

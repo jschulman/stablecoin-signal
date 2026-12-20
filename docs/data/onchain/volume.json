@@ -1,5 +1,23 @@
 {
   "metadata": {
+    "reviewed_at": "2026-12-19",
+    "comparison_gap": "The ACH total covers a quarter. USDC activity includes noncommercial transfers. These figures cannot update monthly commercial share.",
+    "supplemental_observations": [
+      {
+        "metric": "US ACH network value",
+        "value": 25.6,
+        "unit": "trillion USD",
+        "period_end": "2026-09-30",
+        "source_url": "https://www.nacha.org/news/same-day-ach-growth-propels-ach-network-forward-third-quarter-2026"
+      },
+      {
+        "metric": "Global USDC onchain volume",
+        "value": 13.9,
+        "unit": "trillion USD",
+        "period_end": "2026-09-30",
+        "source_url": "https://www.circle.com/executiveinsights/circle-2026-year-in-review"
+      }
+    ],
     "last_updated": "2026-02-26",
     "source": "Visa Onchain Analytics, Brevan Howard, a16z State of Crypto, Nacha/FedACH",
     "note": "Gross volume from on-chain data. Commercial estimate filtered per METHODOLOGY.md. ACH from Nacha quarterly reports. All values in USD billions."

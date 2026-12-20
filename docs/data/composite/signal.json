@@ -19,7 +19,7 @@
     "hold": "emerging",
     "earn": "emerging",
     "spend": "emerging",
-    "borrow": "not_started",
+    "borrow": "unknown",
     "invisible": "unknown"
   },
   "key_metrics": {
@@ -35,7 +35,7 @@
   "canary_status": {
     "payroll": "not_triggered",
     "tax_equivalence": "not_triggered",
-    "western_union_surpassed": "triggered",
+    "western_union_surpassed": "watching",
     "one_pct_ach": "watching",
     "top25_bank_custody": "not_triggered"
   }

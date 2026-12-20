@@ -84,11 +84,12 @@ def build(base_dir=None, as_of=None):
     failing_signals = health_dict.get("scored_failures") if isinstance(health_dict.get("scored_failures"), list) else []
     curated_overdue = health_dict.get("curated_overdue") if isinstance(health_dict.get("curated_overdue"), list) else []
 
+    gaps = health_dict.get("comparison_gaps") or []
     if not isinstance(health_dict.get("ok"), bool):
         health_status = "unknown"
     elif failing_signals or not health_dict["ok"]:
         health_status = "degraded"
-    elif curated_overdue:
+    elif curated_overdue or gaps:
         health_status = "partial"
     else:
         health_status = "healthy"
@@ -108,6 +109,11 @@ def build(base_dir=None, as_of=None):
     )
 
     caveats = []
+    for name in gaps:
+        row = health_dict["signals"][name]
+        caveats.append(f"{name} reviewed {row['reviewed_at']}. {row['comparison_gap']}")
+        for obs in row["supplemental_observations"]:
+            caveats.append(f"- [{obs['metric']}]({obs['source_url']}) · {obs['value']} {obs['unit']} · quarter ended {obs['period_end']}")
     if curated_overdue:
         caveats.append(
             f"Curated domains overdue for 90-day review: {', '.join(curated_overdue)}. "
@@ -141,6 +147,7 @@ def build(base_dir=None, as_of=None):
                 "status": health_status,
                 "failing_signals": failing_signals,
                 "curated_overdue": curated_overdue,
+                "comparison_gaps": gaps,
             },
         },
         "headline": {

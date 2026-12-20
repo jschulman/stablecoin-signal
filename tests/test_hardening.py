@@ -308,3 +308,20 @@ class TestValidateAndAgentSurface(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestReviewVintages(unittest.TestCase):
+    def test_review_does_not_redate_a_measurement(self):
+        val = _load_module("review_validate", "normalizers/validate.py")
+        from datetime import date
+        meta = {"last_updated": "2026-02-26", "reviewed_at": "2026-12-19"}
+        def check():
+            return val._check_curated("wallets", {"metadata":meta, "monthly":[{}]}, "monthly",
+                                      date(2026,12,19), "2026-12-19", False)
+        self.assertFalse(check()["review_overdue"])
+        self.assertEqual(check()["last_observed"], "2026-02-26")
+        self.assertGreater(check()["age_days"], 90)
+        meta["reviewed_at"] = "2026-12-20"
+        self.assertTrue(check()["review_overdue"])
+        meta["reviewed_at"] = "2026-12-19"
+        meta["comparison_gap"] = "Different population"
+        self.assertTrue(check()["review_overdue"])

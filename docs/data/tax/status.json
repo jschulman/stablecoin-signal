@@ -1,24 +1,55 @@
 {
   "metadata": {
     "last_updated": "2026-02-26",
-    "source": "IRS guidance, Congressional legislation tracker, tax court dockets",
-    "note": "Edit to update signal statuses. Push to trigger rebuild."
+    "source": "IRS public guidance, 2026 Form 1099-DA instructions and the introduced text of H.R. 8899",
+    "note": "The baseline observation date is preserved. The review distinguishes taxpayer treatment, broker reporting and legislative proposals. This is a federal policy tracker, not individual tax advice.",
+    "reviewed_at": "2026-12-19"
   },
   "current_friction": "high",
-  "friction_label": "Every USDC-to-USD conversion is a taxable event",
+  "friction_label": "A sale can require basis tracking even when proceeds equal basis and no gain results.",
   "signals": [
-    { "signal": "IRS treats regulated stablecoins as cash equivalent", "status": "pending", "impact": "Eliminates tax friction for conversions", "note": "No IRS guidance issued. GENIUS Act does not address tax treatment." },
-    { "signal": "Legislation exempting USDC-USD from capital gains", "status": "pending", "impact": "Legal interchangeability", "note": "No bill introduced as of Feb 2026" },
-    { "signal": "De minimis exemption for stablecoin transactions", "status": "pending", "impact": "Practical spending enablement", "note": "A $200 de minimis exemption for crypto was proposed in prior sessions but not enacted" },
-    { "signal": "IRS accepts stablecoin for tax payments", "status": "pending", "impact": "Government legitimacy signal", "note": "No indication this is being considered" }
+    {
+      "signal": "General cash-equivalent treatment",
+      "status": "unconfirmed",
+      "note": "IRS guidance includes stablecoins among digital assets. Gain or loss generally depends on the amount realized and adjusted basis.",
+      "source_url": "https://www.irs.gov/filing/digital-assets",
+      "reviewed_at": "2026-12-19"
+    },
+    {
+      "signal": "Relief for regulated payment stablecoins",
+      "status": "proposed",
+      "note": "The May 19 introduced text of H.R. 8899 proposes conditional nonrecognition for qualifying transactions. This entry tracks a proposal and does not establish enactment.",
+      "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8899ih/xhtml/BILLS-119hr8899ih.html",
+      "reviewed_at": "2026-12-19"
+    },
+    {
+      "signal": "Alternative broker reporting",
+      "status": "available",
+      "note": "For designated sales of qualifying stablecoins, brokers can elect aggregate reporting subject to a $10,000 annual gross proceeds threshold per customer per broker. That threshold does not settle a taxpayer’s gain or loss.",
+      "source_url": "https://www.irs.gov/pub/irs-prior/i1099da--2026.pdf",
+      "reviewed_at": "2026-12-19"
+    },
+    {
+      "signal": "Direct stablecoin tax payments",
+      "status": "unconfirmed",
+      "note": "The IRS lists bank, card and digital wallet options. Those options alone do not establish direct stablecoin acceptance.",
+      "source_url": "https://www.irs.gov/payments",
+      "reviewed_at": "2026-12-19"
+    }
   ],
   "timeline": [
-    { "date": "2014-03", "event": "IRS Notice 2014-21: Virtual currency is property for tax purposes", "impact": "All crypto transactions including stablecoin conversions are taxable events" },
-    { "date": "2019-10", "event": "IRS Revenue Ruling 2019-24: Hard forks and airdrops are taxable income", "impact": "Reinforced property treatment of all digital assets" },
-    { "date": "2021-11", "event": "Infrastructure Investment and Jobs Act: crypto broker reporting requirements", "impact": "1099 reporting required for crypto transactions starting 2025" },
-    { "date": "2023-12", "event": "IRS finalizes digital asset broker reporting rules", "impact": "Exchanges must report stablecoin transactions on Form 1099-DA" },
-    { "date": "2025-01", "event": "Form 1099-DA reporting begins for 2025 tax year", "impact": "Every stablecoin conversion now reported to IRS" },
-    { "date": "2025-07", "event": "GENIUS Act signed — does NOT address tax treatment", "impact": "Regulatory clarity for issuers but tax friction remains for users" }
+    {
+      "date": "2024-07",
+      "event": "IRS publishes digital asset broker regulations",
+      "impact": "Alternative broker reporting for certain qualifying stablecoin sales.",
+      "source_url": "https://www.irs.gov/irb/2024-31_irb"
+    },
+    {
+      "date": "2026-05",
+      "event": "H.R. 8899 introduced in the House",
+      "impact": "The introduced text proposes conditional treatment for regulated payment stablecoins.",
+      "source_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8899ih/xhtml/BILLS-119hr8899ih.html"
+    }
   ],
-  "note": "Tax treatment is potentially the single most important signal. You can have merchant acceptance, payroll, and bank custody — but if every USDC-to-USD conversion triggers a Form 8949 entry, mass consumer adoption is blocked."
+  "note": "Friction is a qualitative estimate of recordkeeping demands. A disposition need not generate taxable gain."
 }
