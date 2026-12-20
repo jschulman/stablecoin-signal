@@ -22,18 +22,22 @@
   };
 
   /* ---- Chart.js global defaults ---- */
-  Chart.defaults.color = "#94a3b8";
-  Chart.defaults.borderColor = "#334155";
-  Chart.defaults.font.family = "system-ui, -apple-system, sans-serif";
-  Chart.defaults.font.size = 11;
-  Chart.defaults.plugins.legend.labels.usePointStyle = true;
-  Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
-  Chart.defaults.plugins.tooltip.backgroundColor = "#1e293b";
-  Chart.defaults.plugins.tooltip.borderColor = "#334155";
-  Chart.defaults.plugins.tooltip.borderWidth = 1;
-  Chart.defaults.plugins.tooltip.cornerRadius = 6;
-  Chart.defaults.plugins.tooltip.padding = 10;
-  Chart.defaults.scale.grid = { color: "rgba(51,65,85,0.5)" };
+  /* Charts are optional: text, tables and statuses must render without the library. */
+  var hasCharts = typeof Chart !== "undefined";
+  if (hasCharts) {
+    Chart.defaults.color = "#94a3b8";
+    Chart.defaults.borderColor = "#334155";
+    Chart.defaults.font.family = "system-ui, -apple-system, sans-serif";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+    Chart.defaults.plugins.tooltip.backgroundColor = "#1e293b";
+    Chart.defaults.plugins.tooltip.borderColor = "#334155";
+    Chart.defaults.plugins.tooltip.borderWidth = 1;
+    Chart.defaults.plugins.tooltip.cornerRadius = 6;
+    Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.scale.grid = { color: "rgba(51,65,85,0.5)" };
+  }
 
   /* ---- Helpers ---- */
   function fetchJSON(url) {
@@ -109,6 +113,10 @@
   function makeChart(canvasId, config) {
     var canvas = $(canvasId);
     if (!canvas) return null;
+    if (!hasCharts) {
+      showUnavailable(canvas.parentNode, "Charts unavailable: the chart library did not load");
+      return null;
+    }
     if (charts[canvasId]) {
       charts[canvasId].destroy();
     }

@@ -31,3 +31,24 @@ test('review overdue boundary and paused stage are not promoted by time', () => 
   changed.records[0].stage = 'paused';
   assert.equal(summarize(changed, '2030-01-01').stage_counts.paused, 1);
 });
+
+test('dashboard loads its data when the chart library is missing', () => {
+  const vm = require('node:vm');
+  const path = require('node:path');
+  const docs = path.join(__dirname, '../docs');
+  const requested = [];
+  vm.runInNewContext(fs.readFileSync(path.join(docs, 'dashboard.js'), 'utf8'), {
+    document: {readyState: 'complete'},
+    fetch: (url) => { requested.push(url); return new Promise(() => {}); },
+  });
+  assert.ok(requested.includes('data/adoption/layers.json'));
+  assert.ok(requested.includes('data/regulatory/genius_act.json'));
+});
+
+test('dashboard scripts are served from this repository', () => {
+  const path = require('node:path');
+  const docs = path.join(__dirname, '../docs');
+  const sources = [...fs.readFileSync(path.join(docs, 'index.html'), 'utf8').matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(sources.length >= 3);
+  for (const src of sources) assert.ok(!/^(https?:)?\/\//.test(src) && fs.existsSync(path.join(docs, src)), src);
+});
