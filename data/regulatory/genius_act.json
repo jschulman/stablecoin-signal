@@ -3,7 +3,7 @@
     "last_updated": "2026-12-20",
     "source": "Congress.gov, Federal Register, OCC.gov, FDIC.gov, Treasury.gov",
     "note": "last_updated is the date a person last reviewed milestones and rulemaking against sources; last_checked is the latest automated countdown run. Edit to update statuses and set last_updated. Push to trigger rebuild.",
-    "last_checked": "2026-12-20"
+    "last_checked": "2026-12-21"
   },
   "act_name": "GENIUS Act (Guiding and Establishing National Innovation for US Stablecoins)",
   "signed_date": "2025-07-18",
@@ -45,7 +45,7 @@
       "status": "pending",
       "agency": "All",
       "detail": "18 months post-enactment or 120 days after final regs, whichever is earlier",
-      "days_remaining": 30
+      "days_remaining": 28
     },
     {
       "milestone": "Foreign issuer compatibility determinations",
@@ -68,7 +68,7 @@
       "status": "pending",
       "agency": "States",
       "detail": "1 year post-effective date for state regimes to certify",
-      "days_remaining": 395
+      "days_remaining": 393
     },
     {
       "milestone": "Prohibition on non-approved issuers takes effect",
@@ -76,7 +76,7 @@
       "status": "pending",
       "agency": "All",
       "detail": "3 years post-enactment, only approved issuers may operate",
-      "days_remaining": 577
+      "days_remaining": 575
     }
   ],
   "approved_issuers": [],
@@ -124,6 +124,6 @@
       "source_url": "https://www.federalregister.gov/documents/2026/04/03/2026-06489/genius-act-broad-based-principles-for-determining-whether-a-state-level-regulatory-regime-is"
     }
   ],
-  "days_until_effective": 30,
+  "days_until_effective": 28,
   "effective_status": "pre_effective"
 }

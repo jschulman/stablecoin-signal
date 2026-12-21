@@ -3,7 +3,7 @@ canonical_url: https://jayschulman.com/canaries/stablecoin
 data_url: https://jayschulman.com/canaries/v1/stablecoin.json
 schema_version: "1.0"
 last_observed: 2026-12-20
-last_checked: 2026-12-20T19:11:34Z
+last_checked: 2026-12-21T14:34:50Z
 author: Jay Schulman
 license: MIT
 ---
@@ -21,13 +21,13 @@ license: MIT
 | Interchangeability Ladder | **3/5 layers active** |
 | Stablecoin Supply % of US M1 | **1.39%** |
 | Treasury Bill Reserve Share | 2.47% |
-| GENIUS Act Status | **pre_effective** (30 days until effective) |
+| GENIUS Act Status | **pre_effective** (28 days until effective) |
 | Institutional Rails Pilot | 3 records |
 | Signal Health | `partial` (observed 2026-12-20) |
 
 ## Summary
 
-3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (30d until effective).
+3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (28d until effective).
 
 ## Source Dates & Caveats
 

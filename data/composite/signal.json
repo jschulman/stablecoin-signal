@@ -1,7 +1,7 @@
 {
   "metadata": {
     "last_updated": "2026-12-20",
-    "built_at": "2026-12-20",
+    "built_at": "2026-12-21",
     "source_dates": {
       "supply": "2026-12-20",
       "volume": "2026-02-26",
@@ -29,7 +29,7 @@
     "treasury_pct_of_tbills": 2.47,
     "tax_friction": "high",
     "active_wallets_m": 72.0,
-    "genius_act_days_until_effective": 30,
+    "genius_act_days_until_effective": 28,
     "genius_act_effective_status": "pre_effective"
   },
   "canary_status": {
