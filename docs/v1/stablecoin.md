@@ -2,8 +2,8 @@
 canonical_url: https://jayschulman.com/canaries/stablecoin
 data_url: https://jayschulman.com/canaries/v1/stablecoin.json
 schema_version: "1.0"
-last_observed: 2026-12-21
-last_checked: 2026-12-21T14:47:32Z
+last_observed: 2026-12-22
+last_checked: 2026-12-22T13:47:31Z
 author: Jay Schulman
 license: MIT
 ---
@@ -23,7 +23,7 @@ license: MIT
 | Treasury Bill Reserve Share | 2.47% |
 | GENIUS Act Status | **pre_effective** (28 days until effective) |
 | Institutional Rails Pilot | 3 records |
-| Signal Health | `partial` (observed 2026-12-21) |
+| Signal Health | `partial` (observed 2026-12-22) |
 
 ## Summary
 
@@ -31,7 +31,7 @@ license: MIT
 
 ## Source Dates & Caveats
 
-- **supply**: 2026-12-21
+- **supply**: 2026-12-22
 - **volume**: 2026-02-26
 - **wallets**: 2026-02-26
 - **remittance**: 2026-02-26
@@ -60,4 +60,4 @@ Full methodology: https://github.com/jschulman/stablecoin-signal/blob/main/METHO
 
 ## Citation
 
-Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-21, https://jayschulman.com/canaries/stablecoin.
+Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-22, https://jayschulman.com/canaries/stablecoin.
