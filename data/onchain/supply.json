@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "source": "DefiLlama Stablecoins API, FRED M1SL series",
     "note": "Supply in USD billions. M1 in USD trillions. Edit to add manual corrections. Push to trigger rebuild."
   },
@@ -214,12 +214,12 @@
     },
     {
       "date": "2026-12",
-      "usdc": 68.9,
-      "usdt": 170.0,
-      "others": 41.9,
-      "total": 280.8,
-      "m1_trillion": 20.17,
-      "pct_of_m1": 1.39
+      "usdc": 68.6,
+      "usdt": 169.7,
+      "others": 41.8,
+      "total": 280.1,
+      "m1_trillion": 20.24,
+      "pct_of_m1": 1.38
     }
   ],
   "milestones": [
@@ -232,19 +232,19 @@
     },
     {
       "threshold": "2% of M1",
-      "target_bn": 403,
+      "target_bn": 405,
       "status": "pending",
       "note": "Material monetary instrument"
     },
     {
       "threshold": "5% of M1",
-      "target_bn": 1008,
+      "target_bn": 1012,
       "status": "pending",
       "note": "Systemically significant"
     },
     {
       "threshold": "10% of M1",
-      "target_bn": 2017,
+      "target_bn": 2024,
       "status": "pending",
       "note": "Parallel monetary system"
     }
