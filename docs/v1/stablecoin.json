@@ -15,13 +15,13 @@
     "url": "https://jayschulman.com/proof",
     "affiliation": "Principal & National Leader of Blockchain and Digital Assets, RSM US LLP"
   },
-  "citation": "Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-24, https://jayschulman.com/canaries/stablecoin.",
+  "citation": "Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-25, https://jayschulman.com/canaries/stablecoin.",
   "provenance": {
-    "source_commit": "b6cfa55",
-    "last_checked": "2026-12-24T13:36:54Z",
-    "last_observed": "2026-12-24",
+    "source_commit": "e5ed8dc",
+    "last_checked": "2026-12-25T13:27:53Z",
+    "last_observed": "2026-12-25",
     "source_dates": {
-      "supply": "2026-12-24",
+      "supply": "2026-12-25",
       "volume": "2026-02-26",
       "wallets": "2026-02-26",
       "remittance": "2026-02-26",
@@ -43,10 +43,10 @@
   },
   "headline": {
     "stage": 3,
-    "value": "1.38% of M1",
+    "value": "1.39% of M1",
     "unit": "share of US M1",
     "phase": "3/5 layers active",
-    "read": "3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.38% of US M1; GENIUS Act status is pre_effective (28d until effective).",
+    "read": "3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (28d until effective).",
     "caveats": [
       "volume reviewed 2026-12-19. The ACH total covers a quarter. USDC activity includes noncommercial transfers. These figures cannot update monthly commercial share.",
       "- [US ACH network value](https://www.nacha.org/news/same-day-ach-growth-propels-ach-network-forward-third-quarter-2026) \u00b7 25.6 trillion USD \u00b7 quarter ended 2026-09-30",
@@ -67,7 +67,7 @@
       "invisible": "unknown"
     },
     "key_metrics": {
-      "supply_pct_of_m1": 1.38,
+      "supply_pct_of_m1": 1.39,
       "commercial_pct_of_ach": 1.83,
       "remittance_pct_of_outbound": 14.4,
       "treasury_pct_of_tbills": 2.47,
@@ -123,9 +123,9 @@
     "signal_health": {
       "schema_version": "1.0",
       "canary": "stablecoin",
-      "as_of": "2026-12-24",
-      "last_checked": "2026-12-24T13:36:54Z",
-      "last_observed": "2026-12-24",
+      "as_of": "2026-12-25",
+      "last_checked": "2026-12-25T13:27:53Z",
+      "last_observed": "2026-12-25",
       "ok": true,
       "gate": "pass",
       "collector_failures": [],
@@ -140,8 +140,8 @@
         "onchain_supply": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-24T13:36:54Z",
-          "last_observed": "2026-12-24",
+          "last_checked": "2026-12-25T13:27:53Z",
+          "last_observed": "2026-12-25",
           "age_days": 0,
           "n_records": 24,
           "n_nonzero": 24,
@@ -157,9 +157,9 @@
         "fed_money_supply": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-12-02",
-          "age_days": 22,
+          "age_days": 23,
           "n_records": 24,
           "n_nonzero": 24,
           "checks": {
@@ -174,9 +174,9 @@
         "regulatory_milestones": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-12-20",
-          "age_days": 4,
+          "age_days": 5,
           "n_records": 9,
           "n_nonzero": 9,
           "effective_status": "pre_effective",
@@ -194,9 +194,9 @@
         "treasury_reserves": {
           "kind": "automated",
           "ok": true,
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-11-30",
-          "age_days": 24,
+          "age_days": 25,
           "n_records": 10,
           "n_nonzero": 10,
           "checks": {
@@ -214,7 +214,7 @@
           "review_cadence_days": 90,
           "review_overdue": false,
           "reviewed_at": "2026-12-19",
-          "review_age_days": 5,
+          "review_age_days": 6,
           "comparison_gap": "The ACH total covers a quarter. USDC activity includes noncommercial transfers. These figures cannot update monthly commercial share.",
           "supplemental_observations": [
             {
@@ -232,9 +232,9 @@
               "source_url": "https://www.circle.com/executiveinsights/circle-2026-year-in-review"
             }
           ],
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-02-26",
-          "age_days": 301,
+          "age_days": 302,
           "n_records": 9,
           "checks": {
             "present": true,
@@ -250,7 +250,7 @@
           "review_cadence_days": 90,
           "review_overdue": false,
           "reviewed_at": "2026-12-19",
-          "review_age_days": 5,
+          "review_age_days": 6,
           "comparison_gap": "A person can hold several wallets. This filing does not measure all stablecoins, US residency or habitual spending.",
           "supplemental_observations": [
             {
@@ -261,9 +261,9 @@
               "source_url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/crcl-20260930.htm"
             }
           ],
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-02-26",
-          "age_days": 301,
+          "age_days": 302,
           "n_records": 9,
           "checks": {
             "present": true,
@@ -279,7 +279,7 @@
           "review_cadence_days": 90,
           "review_overdue": false,
           "reviewed_at": "2026-12-19",
-          "review_age_days": 5,
+          "review_age_days": 6,
           "comparison_gap": "Global cross-border volume includes business payments and multiple origins. It cannot supply a US outbound consumer remittance denominator or stablecoin share.",
           "supplemental_observations": [
             {
@@ -290,9 +290,9 @@
               "source_url": "https://owners.wise.com/static-files/2f4a9cfa-76ad-42fe-a16a-6e1dbec27b00"
             }
           ],
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-02-26",
-          "age_days": 301,
+          "age_days": 302,
           "n_records": 8,
           "checks": {
             "present": true,
@@ -308,12 +308,12 @@
           "review_cadence_days": 90,
           "review_overdue": false,
           "reviewed_at": "2026-12-19",
-          "review_age_days": 5,
+          "review_age_days": 6,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-02-26",
-          "age_days": 301,
+          "age_days": 302,
           "n_records": 1,
           "checks": {
             "present": true,
@@ -329,12 +329,12 @@
           "review_cadence_days": 90,
           "review_overdue": false,
           "reviewed_at": "2026-12-19",
-          "review_age_days": 5,
+          "review_age_days": 6,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-05-29",
-          "age_days": 209,
+          "age_days": 210,
           "n_records": 5,
           "checks": {
             "present": true,
@@ -350,12 +350,12 @@
           "review_cadence_days": 30,
           "review_overdue": false,
           "reviewed_at": "2026-12-19",
-          "review_age_days": 5,
+          "review_age_days": 6,
           "comparison_gap": null,
           "supplemental_observations": [],
-          "last_checked": "2026-12-24T13:36:54Z",
+          "last_checked": "2026-12-25T13:27:53Z",
           "last_observed": "2026-12-19",
-          "age_days": 5,
+          "age_days": 6,
           "n_records": 3,
           "checks": {
             "present": true,
