@@ -2,8 +2,8 @@
 canonical_url: https://jayschulman.com/canaries/stablecoin
 data_url: https://jayschulman.com/canaries/v1/stablecoin.json
 schema_version: "1.0"
-last_observed: 2026-12-30
-last_checked: 2026-12-30T13:57:28Z
+last_observed: 2026-12-31
+last_checked: 2026-12-31T14:12:45Z
 author: Jay Schulman
 license: MIT
 ---
@@ -19,19 +19,19 @@ license: MIT
 | Metric | Value |
 |---|---|
 | Interchangeability Ladder | **3/5 layers active** |
-| Stablecoin Supply % of US M1 | **1.39%** |
+| Stablecoin Supply % of US M1 | **1.38%** |
 | Treasury Bill Reserve Share | 2.47% |
 | GENIUS Act Status | **pre_effective** (21 days until effective) |
 | Institutional Rails Pilot | 3 records |
-| Signal Health | `partial` (observed 2026-12-30) |
+| Signal Health | `partial` (observed 2026-12-31) |
 
 ## Summary
 
-3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.39% of US M1; GENIUS Act status is pre_effective (21d until effective).
+3/5 interchangeability layers active (hold: emerging, earn: emerging, spend: emerging, borrow: unknown, invisible: unknown); stablecoin supply is 1.38% of US M1; GENIUS Act status is pre_effective (21d until effective).
 
 ## Source Dates & Caveats
 
-- **supply**: 2026-12-30
+- **supply**: 2026-12-31
 - **volume**: 2026-02-26
 - **wallets**: 2026-02-26
 - **remittance**: 2026-02-26
@@ -60,4 +60,4 @@ Full methodology: https://github.com/jschulman/stablecoin-signal/blob/main/METHO
 
 ## Citation
 
-Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-30, https://jayschulman.com/canaries/stablecoin.
+Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2026-12-31, https://jayschulman.com/canaries/stablecoin.
