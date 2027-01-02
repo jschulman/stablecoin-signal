@@ -14,7 +14,7 @@
 - Active interchangeability layers: 3/5
 - Stablecoin supply share of US M1: 1.38%
 - GENIUS Act status: pre_effective (21d until effective)
-- Last observed: 2027-01-01 | Last checked: 2027-01-01T14:46:49Z
+- Last observed: 2027-01-02 | Last checked: 2027-01-02T13:23:53Z
 
 ## Preferred Citation
-Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2027-01-01, https://jayschulman.com/canaries/stablecoin.
+Schulman, Jay. 'The Stablecoin Signal (The Canaries).' Plan for Thursday, observed 2027-01-02, https://jayschulman.com/canaries/stablecoin.
